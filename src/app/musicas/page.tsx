@@ -1,21 +1,12 @@
-"use client";
+import type { Metadata } from "next";
+import SoundtracksHub from "@/components/songs/SoundtracksHub";
 
-// Importando os estilos do módulo Home.module.scss
-import Footer from "@/components/(home)/Footer";
-import Header from "@/components/(home)/Header";
-import GameListHeader from "@/components/(songs)/ListHeader";
-import GameListSelection from "@/components/(songs)/ListSelection";
-import styles from "@/styles/(songs)/Songs.module.scss";
+export const metadata: Metadata = {
+  title: "Trilhas Sonoras Oficiais",
+  description:
+    "Ouça todas as trilhas sonoras oficiais, rádios e álbuns de DLCs da franquia Far Cry no Spotify, Deezer, YouTube e Apple Music.",
+};
 
-export default function Songs() {
-  return (
-    <div className={styles.wrapper}>
-      <Header />
-      <main className={styles.main}>
-        <GameListHeader />
-        <GameListSelection />
-      </main>
-      <Footer />
-    </div>
-  );
+export default function MusicasPage() {
+  return <SoundtracksHub />;
 }

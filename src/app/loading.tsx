@@ -1,7 +1,10 @@
-// Importando os estilos do módulo Home.module.scss
-import Loading from "@/components/Loading";
-
-// Função principal do componente Home
-export default function Home() {
-  return <Loading />;
+export default function Loading() {
+  return (
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4">
+      <div className="chorizo-sprite scale-75" aria-hidden="true" />
+      <p className="font-display-fc text-2xl tracking-widest text-fc-yellow animate-pulse">
+        Carregando...
+      </p>
+    </div>
+  );
 }

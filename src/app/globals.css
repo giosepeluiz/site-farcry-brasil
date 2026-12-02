@@ -1,0 +1,225 @@
+@import url("/fonts/TitlingGothic/stylesheet.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "TitlingGothicFB Comp";
+    --fc-yellow: #f9a62a;
+    --fc-red: #ed0000;
+    --fc-black: #1c1c1c;
+    --fc-cream: #e8e3ce;
+    --game-accent: #f9a62a;
+    --game-accent-secondary: #ed0000;
+    --game-glow: rgba(249, 166, 42, 0.28);
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #141414;
+    color: #e8e3ce;
+  }
+
+  body {
+    background-color: #141414;
+    color: #e8e3ce;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #ed0000;
+    color: #e8e3ce;
+  }
+}
+
+@layer utilities {
+  .font-display-fc {
+    font-family: "TitlingGothicFB Comp", Impact, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .fc-highlight-red::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.02em;
+    height: 0.12em;
+    background-color: var(--game-accent-secondary, #ed0000);
+    transform: skewX(-8deg);
+    z-index: -1;
+    transition: height 280ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .fc-highlight-red {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    padding: 0.02em 0.14em;
+    color: var(--game-accent, #f9a62a);
+    transition: color 260ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .fc-title-hover:hover .fc-highlight-red,
+  .fc-highlight-red:hover {
+    color: #ffffff;
+  }
+
+  .fc-title-hover:hover .fc-highlight-red::before,
+  .fc-highlight-red:hover::before {
+    height: 104%;
+  }
+
+  /* Destaque em bloco amarelo com fonte escura da cor do fundo */
+  .fc-highlight-yellow {
+    display: inline-block;
+    background-color: #f9a62a;
+    color: #141414;
+    padding: 0.04em 0.18em;
+    line-height: 0.92;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .fc-surface {
+    background: linear-gradient(180deg, rgba(28, 28, 28, 0.96) 0%, rgba(18, 18, 18, 0.98) 100%);
+    border: 1px solid rgba(232, 227, 206, 0.14);
+  }
+
+  /* Angled Far Cry / Ubisoft Tactical Cut */
+  .fc-cut {
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+
+  .fc-cut-sm {
+    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  }
+
+  .fc-slash-bg {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(249, 166, 42, 0.08),
+      rgba(249, 166, 42, 0.08) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Torn / Ripped Grunge Borders (assets originais do Far Cry Brasil) */
+.ripped-black-top {
+  height: 14px;
+  width: 100%;
+  background-image: url("/images/assets/black-border-top.png");
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: auto 14px;
+}
+
+.ripped-black-bottom {
+  height: 14px;
+  width: 100%;
+  background-image: url("/images/assets/black-border-bottom.png");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: auto 14px;
+}
+
+.ripped-yellow-top {
+  height: 14px;
+  width: 100%;
+  background-image: url("/images/assets/yellow-border-top-alt.png");
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: auto 14px;
+}
+
+/* Subtle tactical grain texture */
+.fc-grain {
+  background-image: radial-gradient(rgba(232, 227, 206, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Chorizo Easter Egg Sprite */
+.chorizo-sprite {
+  width: 250px;
+  height: 150px;
+  background-image: url("/images/assets/chorizo-sprite.png");
+  background-repeat: no-repeat;
+  background-size: auto 150px;
+  animation: chorizo-idle 2.4s steps(64) infinite;
+}
+
+.chorizo-sprite:hover,
+.chorizo-sprite.is-active {
+  background-image: url("/images/assets/chorizo-active.png");
+  animation: chorizo-happy 2.2s steps(94) infinite;
+}
+
+@keyframes chorizo-idle {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -16000px 0;
+  }
+}
+
+@keyframes chorizo-happy {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -23500px 0;
+  }
+}
+
+/* Custom scrollbar in Far Cry colors */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #363636;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f9a62a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,36 +1,32 @@
-"use client";
+import type { Metadata } from "next";
+import { games, getGameByUid } from "@/data/games";
+import SoundtracksHub from "@/components/songs/SoundtracksHub";
 
-// Importando os estilos do módulo Home.module.scss
-import Footer from "@/components/(home)/Footer";
-import Header from "@/components/(home)/Header";
-import GameListHeader from "@/components/(songs)/ListHeader";
-import GameListSelection from "@/components/(songs)/ListSelection";
-import styles from "@/styles/(songs)/Songs.module.scss";
-import { useParams } from "next/navigation";
+export function generateStaticParams() {
+  return games
+    .filter((g) => g.hasSongs && !g.songsGameId)
+    .map((g) => ({ slug: g.uid }));
+}
 
-// Função que verifica se a URL aponta que é um jogo Far Cry
-import { isFarCry } from "@/functions/playlistFn";
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const game = getGameByUid(slug);
+  if (!game) return { title: "Trilhas Sonoras Oficiais" };
+  return {
+    title: `Trilha Sonora — ${game.title}`,
+    description: `Ouça a trilha sonora oficial, rádios e DLCs de ${game.title} no Spotify, Deezer, YouTube e Apple Music.`,
+  };
+}
 
-export default function Slug(props: any) {
-  const { songs, games } = props || null;
-
-  // Chama o hook useRouter()
-  const { slug } = useParams();
-
-  return (
-    <div className={styles.wrapper}>
-      <Header />
-      <main className={styles.main}>
-        {isFarCry(slug.toString()) ? (
-          <>
-            <GameListHeader game={slug.toString()} />
-            <GameListSelection game={slug.toString()} games={games} songs={songs} />
-          </>
-        ) : (
-          <div className={styles.error}>Opa! Jogo não encontrado.</div>
-        )}
-      </main>
-      <Footer />
-    </div>
-  );
+export default async function MusicasByGamePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  return <SoundtracksHub initialSlug={slug} />;
 }

@@ -1,42 +1,53 @@
-// Importando os estilos globais do arquivo globals.scss
-import "@/styles/globals.scss";
-
-// Importando a fonte Inter do pacote "next/font/google"
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
-// Configurando a fonte Inter com o subconjunto "latin"
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
-// Definindo os metadados para o layout raiz
-export const metadata = {
+export const metadata: Metadata = {
   metadataBase: new URL("https://farcry.arqueirover.de"),
-  title: "Início - Comunidade Oficial de Far Cry",
-  description: "Início - Comunidade Oficial de Far Cry",
+  title: {
+    default: "Far Cry Brasil — Comunidade Oficial",
+    template: "%s | Far Cry Brasil",
+  },
+  description:
+    "Portal da Comunidade Oficial de Far Cry Brasil: linha do tempo completa com todos os 17 jogos da franquia, trilhas sonoras oficiais e onde comprar cada título.",
   icons: {
     icon: "/icons/favicon.ico",
   },
   openGraph: {
-    default: "Início - Comunidade Oficial de Far Cry",
-    description: "Início - Comunidade Oficial de Far Cry",
+    title: "Far Cry Brasil — Comunidade Oficial",
+    description:
+      "Todos os 17 jogos da franquia Far Cry, trilhas sonoras oficiais no Spotify, Deezer, YouTube e Apple Music, e links de onde comprar.",
     url: "https://farcry.arqueirover.de",
-    siteName: "Início - Comunidade Oficial de Far Cry",
+    siteName: "Far Cry Brasil",
     images: [
       {
         url: "/images/og-banner.jpg",
-        width: 800,
-        height: 600,
+        width: 1200,
+        height: 630,
+        alt: "Comunidade Oficial de Far Cry Brasil",
       },
     ],
-    locale: "pt-BR",
+    locale: "pt_BR",
     type: "website",
   },
 };
 
-// Componente de layout raiz
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="pt-BR" className={`${inter.variable} dark`}>
+      <body className="font-sans bg-fc-bg text-fc-cream antialiased flex flex-col min-h-screen">
+        <Navbar />
+        <div className="flex-1">{children}</div>
+        <Footer />
+      </body>
     </html>
   );
 }
