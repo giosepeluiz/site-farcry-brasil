@@ -16,9 +16,24 @@ import { FacebookIcon } from "@/components/BrandIcons";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Início", href: "/", icon: House },
-  { label: "Linha do Tempo", href: "/#timeline", icon: ClockCounterClockwise },
-  { label: "Trilhas Sonoras", href: "/musicas", icon: MusicNotes },
+  {
+    label: "Início",
+    href: "/",
+    icon: House,
+    chaosClass: "-rotate-[1.4deg] -translate-y-[1px] hover:rotate-[0.6deg]",
+  },
+  {
+    label: "Linha do Tempo",
+    href: "/#timeline",
+    icon: ClockCounterClockwise,
+    chaosClass: "rotate-[1.2deg] translate-y-[1px] hover:-rotate-[0.6deg]",
+  },
+  {
+    label: "Trilhas Sonoras",
+    href: "/musicas",
+    icon: MusicNotes,
+    chaosClass: "-rotate-[0.9deg] -translate-y-[1px] hover:rotate-[0.8deg]",
+  },
 ];
 
 export default function Navbar() {
@@ -41,8 +56,8 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-1">
+        {/* Desktop Nav — Estética Caótica Far Cry */}
+        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-2.5">
           {navItems.map((item) => {
             const isActive =
               item.href === "/"
@@ -54,29 +69,42 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
+                  "fc-cut-sm group relative flex items-center gap-2 border px-3.5 py-1.5 font-display-fc text-lg uppercase tracking-wider transition-all duration-200",
+                  item.chaosClass,
                   isActive
-                    ? "bg-fc-yellow/15 text-fc-yellow"
-                    : "text-fc-cream/80 hover:bg-white/5 hover:text-fc-cream",
+                    ? "border-[#f9a62a] bg-[#f9a62a]/15 text-[#f9a62a] shadow-[3px_3px_0_0_rgba(237,0,0,0.65)]"
+                    : "border-[#e8e3ce]/15 bg-[#1c1c1c]/80 text-[#e8e3ce]/85 hover:border-[#ed0000] hover:bg-[#ed0000]/15 hover:text-[#e8e3ce] hover:shadow-[3px_3px_0_0_rgba(249,166,42,0.5)]",
                 )}
               >
-                <Icon weight={isActive ? "fill" : "regular"} className="h-4 w-4" aria-hidden="true" />
+                <Icon
+                  weight={isActive ? "fill" : "bold"}
+                  className={cn(
+                    "h-4 w-4 transition-colors",
+                    isActive ? "text-[#f9a62a]" : "text-[#ed0000] group-hover:text-[#f9a62a]",
+                  )}
+                  aria-hidden="true"
+                />
                 <span>{item.label}</span>
               </Link>
             );
           })}
 
-          <div className="mx-2 h-5 w-px bg-fc-cream/15" aria-hidden="true" />
+          <span
+            className="mx-1 select-none font-display-fc text-2xl leading-none text-[#ed0000] rotate-6"
+            aria-hidden="true"
+          >
+            /
+          </span>
 
           <a
             href="https://www.facebook.com/groups/farcrybrasil"
             target="_blank"
             rel="noopener noreferrer"
-            className="fc-cut-sm inline-flex items-center gap-2 bg-[#f9a62a] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#1c1c1c] transition-colors hover:bg-[#ed0000] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f9a62a]"
+            className="fc-cut-sm inline-flex rotate-[1.4deg] items-center gap-2 bg-[#f9a62a] px-4 py-1.5 font-display-fc text-lg uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_0_#ed0000] transition-all duration-200 hover:-rotate-[0.8deg] hover:-translate-y-0.5 hover:bg-[#ed0000] hover:text-white hover:shadow-[3px_3px_0_0_#f9a62a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f9a62a]"
           >
             <FacebookIcon className="h-4 w-4" />
             <span>Comunidade</span>
-            <ArrowUpRight weight="bold" className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight weight="bold" className="h-4 w-4" aria-hidden="true" />
           </a>
         </nav>
 
@@ -87,7 +115,7 @@ export default function Navbar() {
               <button
                 type="button"
                 aria-label="Abrir menu de navegação"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-fc-cream/15 bg-fc-surface text-fc-cream transition-colors hover:border-fc-yellow/50 hover:text-fc-yellow"
+                className="fc-cut-sm inline-flex h-11 w-11 -rotate-1 items-center justify-center border border-[#f9a62a]/40 bg-[#1c1c1c] text-[#e8e3ce] transition-all hover:rotate-0 hover:border-[#f9a62a] hover:text-[#f9a62a]"
               >
                 <List className="h-6 w-6" aria-hidden="true" />
               </button>
@@ -95,23 +123,23 @@ export default function Navbar() {
 
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm" />
-              <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col border-l border-fc-cream/10 bg-fc-surface p-6 shadow-2xl focus:outline-none">
-                <div className="flex items-center justify-between border-b border-fc-cream/10 pb-4">
-                  <Dialog.Title className="font-display-fc text-2xl text-fc-yellow">
+              <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col border-l-2 border-[#f9a62a]/30 bg-[#141414] p-6 shadow-2xl focus:outline-none">
+                <div className="flex items-center justify-between border-b border-[#e8e3ce]/10 pb-4">
+                  <Dialog.Title className="font-display-fc text-2xl uppercase tracking-wider text-[#f9a62a]">
                     Far Cry Brasil
                   </Dialog.Title>
                   <Dialog.Close asChild>
                     <button
                       type="button"
                       aria-label="Fechar menu"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-md text-fc-cream/80 hover:bg-white/10 hover:text-fc-cream"
+                      className="fc-cut-sm inline-flex h-10 w-10 items-center justify-center border border-[#e8e3ce]/15 bg-[#1c1c1c] text-[#e8e3ce]/80 hover:border-[#ed0000] hover:text-[#ed0000]"
                     >
                       <X className="h-5 w-5" aria-hidden="true" />
                     </button>
                   </Dialog.Close>
                 </div>
 
-                <nav className="mt-6 flex flex-col gap-2" aria-label="Menu mobile">
+                <nav className="mt-6 flex flex-col gap-3" aria-label="Menu mobile">
                   {navItems.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -119,9 +147,12 @@ export default function Navbar() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className="flex min-h-[44px] items-center gap-3 rounded-lg px-3.5 py-2.5 text-base font-medium text-fc-cream/90 hover:bg-white/5 hover:text-fc-yellow"
+                        className={cn(
+                          "fc-cut-sm flex min-h-[46px] items-center gap-3 border border-[#e8e3ce]/15 bg-[#1c1c1c] px-4 py-2.5 font-display-fc text-xl uppercase tracking-wider text-[#e8e3ce]/90 transition-all hover:border-[#f9a62a] hover:text-[#f9a62a]",
+                          item.chaosClass,
+                        )}
                       >
-                        <Icon className="h-5 w-5 text-fc-yellow" aria-hidden="true" />
+                        <Icon className="h-5 w-5 text-[#f9a62a]" aria-hidden="true" />
                         <span>{item.label}</span>
                       </Link>
                     );
@@ -132,7 +163,7 @@ export default function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMobileOpen(false)}
-                    className="mt-4 flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-fc-yellow px-4 py-3 text-sm font-bold text-fc-bg transition-colors hover:bg-[#ffba4d]"
+                    className="fc-cut-sm mt-4 flex min-h-[46px] rotate-1 items-center justify-center gap-2 bg-[#f9a62a] px-4 py-3 font-display-fc text-xl uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_0_#ed0000] transition-colors hover:bg-[#ed0000] hover:text-white"
                   >
                     <FacebookIcon className="h-4 w-4" />
                     <span>Grupo Oficial no Facebook</span>

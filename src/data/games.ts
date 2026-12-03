@@ -407,6 +407,14 @@ export const games: GameItem[] = [
     category: "spinoff",
     cover: "fc1pl",
     hasAltLogo: false,
+    spotlight: {
+      src: "/images/assets/arcade-fc1pl.png",
+      badge: "Gabinete Oficial • Global VR (2007)",
+      title: "A Máquina de Arcade",
+      subtitle:
+        "Equipado com tela widescreen HD, duas metralhadoras físicas com retorno tátil (Player 1 e Player 2) e arte exclusiva de Jacutan, o gabinete de Paradise Lost tornou-se uma raridade cultuada entre colecionadores da franquia.",
+      alt: "Gabinete oficial de arcade Far Cry: Paradise Lost (Global VR)",
+    },
     platforms: ["Arcade"],
     hasSongs: false,
     theme: {
@@ -439,11 +447,6 @@ export const games: GameItem[] = [
         src: "/images/screenshots/fc1pl-003.jpg",
         alt: "Far Cry: Paradise Lost — Cenário tropical",
         caption: "Enfrentando mercenários e Trigens mutantes",
-      },
-      {
-        src: "/images/screenshots/fc1pl-001.png",
-        alt: "Far Cry: Paradise Lost — Gabinete oficial de arcade",
-        caption: "Máquina oficial desenvolvida pela Global VR",
       },
     ],
     sections: [

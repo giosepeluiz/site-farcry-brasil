@@ -18,6 +18,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { games, getAdjacentGames, getGameByUid } from "@/data/games";
 import { charactersByGame } from "@/data/characters";
+import { curatedScreenshotsByCover } from "@/data/screenshots";
 import { getSongsByGameId } from "@/data/songs";
 import SmartPicture from "@/components/SmartPicture";
 import StoreSection from "@/components/game/StoreSection";
@@ -64,6 +65,7 @@ export default async function GamePage({
   const songsTargetId = game.songsGameId ?? game.uid;
   const gameSongs = game.hasSongs ? getSongsByGameId(songsTargetId) : [];
   const gameCharacters = charactersByGame[game.uid] ?? [];
+  const gameScreenshots = curatedScreenshotsByCover[game.cover] ?? game.screenshots;
 
   return (
     <main
@@ -242,6 +244,55 @@ export default async function GamePage({
                 </ScrollReveal>
               )}
 
+              {/* Destaque Especial em PNG Transparente (ex.: Máquina Arcade de Paradise Lost) */}
+              {game.spotlight && (
+                <ScrollReveal direction="up">
+                  <section
+                    aria-labelledby="spotlight-heading"
+                    style={{ borderColor: "var(--game-accent)" }}
+                    className="fc-cut relative overflow-hidden border-2 bg-gradient-to-br from-[#1f1f22] via-[#171719] to-[#111113] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.85)] sm:p-8"
+                  >
+                    <div
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          "radial-gradient(circle at 75% 50%, var(--game-glow) 0%, transparent 65%)",
+                      }}
+                      aria-hidden="true"
+                    />
+                    <div className="relative z-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+                      <div className="space-y-4 md:col-span-6">
+                        <span
+                          style={{ backgroundColor: "var(--game-accent-secondary)" }}
+                          className="inline-block -rotate-1 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-white"
+                        >
+                          {game.spotlight.badge}
+                        </span>
+                        <h2
+                          id="spotlight-heading"
+                          className="fc-title-hover font-display-fc text-4xl leading-none text-[#e8e3ce] sm:text-5xl cursor-default"
+                        >
+                          <span className="fc-highlight-red">{game.spotlight.title}</span>
+                        </h2>
+                        <p className="text-sm leading-relaxed text-[#e8e3ce]/85 sm:text-base">
+                          {game.spotlight.subtitle}
+                        </p>
+                      </div>
+
+                      <div className="flex justify-center md:col-span-6">
+                        <SmartPicture
+                          src={game.spotlight.src}
+                          alt={game.spotlight.alt}
+                          loading="eager"
+                          className="w-full max-w-[340px]"
+                          imgClassName="h-auto w-full object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.9)] transition-transform duration-500 hover:scale-[1.03]"
+                        />
+                      </div>
+                    </div>
+                  </section>
+                </ScrollReveal>
+              )}
+
               {/* Structured Lore & Gameplay Sections */}
               <div className="space-y-12">
                 {game.sections.map((section, idx) => (
@@ -315,7 +366,7 @@ export default async function GamePage({
 
               {/* Screenshot Gallery with Lightbox */}
               <ScrollReveal direction="up">
-                <ScreenshotGallery screenshots={game.screenshots} gameTitle={game.title} />
+                <ScreenshotGallery screenshots={gameScreenshots} gameTitle={game.title} />
               </ScrollReveal>
             </div>
 

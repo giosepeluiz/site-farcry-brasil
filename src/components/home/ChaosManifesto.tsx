@@ -1,21 +1,200 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MusicNotes } from "@phosphor-icons/react";
+import { ArrowRight, MusicNotes, Shuffle, HandGrabbing } from "@phosphor-icons/react";
 import { FacebookIcon } from "@/components/BrandIcons";
 import SmartPicture from "@/components/SmartPicture";
 import ParallaxLayer from "@/components/motion/ParallaxSection";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import YellowChaosHighlight from "@/components/motion/YellowChaosHighlight";
+import { curatedScreenshotsByCover } from "@/data/screenshots";
+import { games } from "@/data/games";
+
+interface DraggablePhoto {
+  id: string;
+  src: string;
+  label: string;
+  caption: string;
+  borderColor: string;
+  barBg: string;
+  barText: string;
+  x: number;
+  y: number;
+  rotate: number;
+  z: number;
+}
+
+const SLOTS = [
+  { x: 0, y: 0, rotate: -3.2, borderColor: "#f9a62a", barBg: "#1c1c1c", barText: "#f9a62a" },
+  { x: 118, y: 26, rotate: 3.5, borderColor: "#ed0000", barBg: "#ed0000", barText: "#e8e3ce" },
+  { x: 24, y: 150, rotate: -1.8, borderColor: "#e8e3ce", barBg: "#1c1c1c", barText: "#e8e3ce" },
+  { x: 136, y: 182, rotate: 2.2, borderColor: "#f9a62a", barBg: "#f9a62a", barText: "#141414" },
+];
+
+const UNIQUE_GAME_COVERS = [
+  "fc1",
+  "fc2",
+  "fc3",
+  "fcbd",
+  "fc4",
+  "fcprimal",
+  "fc5",
+  "fcnd",
+  "fc6",
+];
+
+function getHudlessShots(cover: string) {
+  return (curatedScreenshotsByCover[cover] ?? []).filter(
+    (s) => s.src && s.src.includes("-com-"),
+  );
+}
+
+function pickFourUniquePhotos(): DraggablePhoto[] {
+  const pool = UNIQUE_GAME_COVERS.filter((cover) => getHudlessShots(cover).length > 0);
+  // Fisher-Yates shuffle of unique games
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const selectedCovers = shuffled.slice(0, 4);
+
+  return selectedCovers.map((cover, idx) => {
+    const shots = getHudlessShots(cover);
+    const shot = shots[Math.floor(Math.random() * shots.length)];
+    const game = games.find((g) => g.cover === cover);
+    const slot = SLOTS[idx];
+    return {
+      id: `${cover}-${idx}-${shot?.src ?? idx}`,
+      src: shot?.src ?? `/images/assets/landscapes/bg-${cover}.jpg`,
+      label: game ? `${game.specs.setting.split("(")[0].trim()} • ${game.title}` : cover.toUpperCase(),
+      caption: shot?.caption ?? game?.title ?? "",
+      borderColor: slot.borderColor,
+      barBg: slot.barBg,
+      barText: slot.barText,
+      x: slot.x,
+      y: slot.y,
+      rotate: slot.rotate,
+      z: 10 + idx,
+    };
+  });
+}
+
+// Deterministic initial 4 photos for SSR hydration, randomized immediately on client mount
+const INITIAL_PHOTOS: DraggablePhoto[] = [
+  {
+    id: "init-fc4",
+    src: curatedScreenshotsByCover.fc4?.[0]?.src ?? "/images/screenshots/fc4-001.jpg",
+    label: "Kyrat • Far Cry 4",
+    caption: curatedScreenshotsByCover.fc4?.[0]?.caption ?? "Far Cry 4",
+    ...SLOTS[0],
+    z: 10,
+  },
+  {
+    id: "init-fc3",
+    src: curatedScreenshotsByCover.fc3?.[2]?.src ?? "/images/screenshots/fc3-002.jpg",
+    label: "Ilhas Rook • Far Cry 3",
+    caption: curatedScreenshotsByCover.fc3?.[2]?.caption ?? "Far Cry 3",
+    ...SLOTS[1],
+    z: 11,
+  },
+  {
+    id: "init-fc5",
+    src: curatedScreenshotsByCover.fc5?.[0]?.src ?? "/images/screenshots/fc5-001.jpg",
+    label: "Hope County • Far Cry 5",
+    caption: curatedScreenshotsByCover.fc5?.[0]?.caption ?? "Far Cry 5",
+    ...SLOTS[2],
+    z: 12,
+  },
+  {
+    id: "init-fc6",
+    src: curatedScreenshotsByCover.fc6?.[0]?.src ?? "/images/screenshots/fc6-001.jpg",
+    label: "Yara • Far Cry 6",
+    caption: curatedScreenshotsByCover.fc6?.[0]?.caption ?? "Far Cry 6",
+    ...SLOTS[3],
+    z: 13,
+  },
+];
 
 export default function ChaosManifesto() {
-  const [titleHovered, setTitleHovered] = React.useState(false);
-  const [sweepOrigin, setSweepOrigin] = React.useState<"left center" | "right center">("left center");
+  const [titleHovered, setTitleHovered] = useState(false);
+  const [sweepOrigin, setSweepOrigin] = useState<"left center" | "right center">("left center");
+  const [photos, setPhotos] = useState<DraggablePhoto[]>(INITIAL_PHOTOS);
+  const [topZ, setTopZ] = useState(20);
+  const [deckHovered, setDeckHovered] = useState(false);
+  const [deckPhase, setDeckPhase] = useState<"idle" | "exiting" | "entering-start" | "entering-end">(
+    "idle",
+  );
+  const [dragState, setDragState] = useState<{
+    id: string;
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+  } | null>(null);
+
+  useEffect(() => {
+    setPhotos(pickFourUniquePhotos());
+  }, []);
 
   const handleTitleEnter = () => {
     setSweepOrigin(Math.random() < 0.5 ? "left center" : "right center");
     setTitleHovered(true);
+  };
+
+  const handleShuffle = () => {
+    if (deckPhase !== "idle") return;
+    setDragState(null);
+    setDeckPhase("exiting");
+
+    window.setTimeout(() => {
+      setPhotos(pickFourUniquePhotos());
+      setTopZ(20);
+      setDeckPhase("entering-start");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setDeckPhase("entering-end");
+          window.setTimeout(() => {
+            setDeckPhase("idle");
+          }, 680);
+        });
+      });
+    }, 320);
+  };
+
+  const bringToFront = (id: string) => {
+    const nextZ = topZ + 1;
+    setTopZ(nextZ);
+    setPhotos((prev) => prev.map((p) => (p.id === id ? { ...p, z: nextZ } : p)));
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>, photo: DraggablePhoto) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    bringToFront(photo.id);
+    setDragState({
+      id: photo.id,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: photo.x,
+      origY: photo.y,
+    });
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragState) return;
+    const dx = e.clientX - dragState.startX;
+    const dy = e.clientY - dragState.startY;
+    setPhotos((prev) =>
+      prev.map((p) =>
+        p.id === dragState.id ? { ...p, x: dragState.origX + dx, y: dragState.origY + dy } : p,
+      ),
+    );
+  };
+
+  const handlePointerUp = () => {
+    setDragState(null);
   };
 
   return (
@@ -24,7 +203,7 @@ export default function ChaosManifesto() {
       className="relative overflow-hidden border-t border-[#e8e3ce]/10 bg-[#1c1c1c]"
     >
       {/* Full-bleed Parallax Chaos Backdrop */}
-      <div className="relative overflow-hidden py-24 sm:py-32">
+      <div className="relative overflow-hidden py-20 sm:py-28">
         <ParallaxLayer speed={0.35} className="pointer-events-none absolute inset-0">
           <SmartPicture
             src="/images/home-bg.jpg"
@@ -70,7 +249,7 @@ export default function ChaosManifesto() {
                 <YellowChaosHighlight
                   active={titleHovered}
                   origin={sweepOrigin}
-                  className="mt-1"
+                  className="mt-1 -ml-[0.14em]"
                 >
                   MUNDOS IMPLACÁVEIS.
                 </YellowChaosHighlight>
@@ -104,47 +283,118 @@ export default function ChaosManifesto() {
               </div>
             </ScrollReveal>
 
-            {/* Chaotic Layered Visual Collage (Ubisoft Style) */}
+            {/* Interactive 4-Photo Draggable Random Collage */}
             <ScrollReveal direction="right" delay={120} className="relative lg:col-span-6">
-              <div className="relative mx-auto h-[270px] max-w-lg sm:h-[420px]">
-                {/* Back tilted shot: FC4 */}
-                <div className="absolute left-0 top-4 w-[68%] -rotate-3 overflow-hidden border-2 border-[#f9a62a]/70 bg-[#1c1c1c] shadow-2xl transition-transform duration-500 hover:rotate-0 hover:z-30">
-                  <SmartPicture
-                    src="/images/screenshots/fc4-001.jpg"
-                    alt="Kyrat em Far Cry 4"
-                    className="aspect-video w-full"
-                  />
-                  <div className="bg-[#1c1c1c] px-3 py-1.5 font-display-fc text-sm tracking-wider text-[#f9a62a]">
-                    Kyrat • Far Cry 4
-                  </div>
-                </div>
+              <div className="mb-3 flex items-center justify-between text-xs text-[#e8e3ce]/70">
+                <span
+                  className={`inline-flex items-center gap-1.5 transition-all duration-200 ${
+                    deckHovered
+                      ? "translate-y-0 opacity-100"
+                      : "pointer-events-none translate-y-1 opacity-0"
+                  }`}
+                >
+                  <HandGrabbing className="h-4 w-4 text-[#f9a62a]" aria-hidden="true" />
+                  <span>Arraste ou clique nas fotos para reorganizar</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={handleShuffle}
+                  disabled={deckPhase !== "idle"}
+                  className="fc-cut-sm inline-flex items-center gap-1.5 border border-[#f9a62a]/40 bg-[#1c1c1c]/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#f9a62a] transition-colors hover:bg-[#f9a62a] hover:text-[#141414] disabled:opacity-60"
+                >
+                  <Shuffle weight="bold" className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Sortear mais</span>
+                </button>
+              </div>
 
-                {/* Middle tilted shot: FC3 */}
-                <div className="absolute right-0 top-16 z-10 w-[64%] rotate-3 overflow-hidden border-2 border-[#ed0000] bg-[#1c1c1c] shadow-2xl transition-transform duration-500 hover:rotate-0 hover:z-30">
-                  <SmartPicture
-                    src="/images/screenshots/fc3-002.jpg"
-                    alt="Ilhas Rook em Far Cry 3"
-                    className="aspect-video w-full"
-                  />
-                  <div className="bg-[#ed0000] px-3 py-1.5 font-display-fc text-sm tracking-wider text-[#e8e3ce]">
-                    Ilhas Rook • Far Cry 3
-                  </div>
-                </div>
+              <div
+                onMouseEnter={() => setDeckHovered(true)}
+                onMouseLeave={() => setDeckHovered(false)}
+                className="relative mx-auto h-[340px] w-full max-w-[520px] sm:h-[430px]"
+              >
+                {photos.map((photo, idx) => {
+                  const isDragging = dragState?.id === photo.id;
+                  const dir = idx % 2 === 0 ? -1 : 1;
 
-                {/* Front bold shot: FC5 */}
-                <div className="absolute bottom-2 left-8 z-20 w-[72%] -rotate-1 overflow-hidden border-2 border-[#e8e3ce]/80 bg-[#1c1c1c] shadow-[0_20px_50px_rgba(0,0,0,0.85)] transition-transform duration-500 hover:rotate-0">
-                  <SmartPicture
-                    src="/images/screenshots/fc5-001.jpg"
-                    alt="Hope County em Far Cry 5"
-                    className="aspect-video w-full"
-                  />
-                  <div className="flex items-center justify-between bg-[#1c1c1c] px-3 py-1.5">
-                    <span className="font-display-fc text-sm tracking-wider text-[#e8e3ce]">
-                      Hope County • Far Cry 5
-                    </span>
-                    <span className="h-2 w-2 rounded-full bg-[#ed0000]" aria-hidden="true" />
-                  </div>
-                </div>
+                  let transform = `translate3d(${photo.x}px, ${photo.y}px, 0) rotate(${
+                    isDragging ? 0 : photo.rotate
+                  }deg) scale(${isDragging ? 1.04 : 1})`;
+                  let opacity = 1;
+                  let transition = isDragging
+                    ? "box-shadow 180ms ease"
+                    : "transform 220ms cubic-bezier(0.22,1,0.36,1), box-shadow 220ms ease, opacity 220ms ease";
+                  let transitionDelay = "0ms";
+
+                  if (deckPhase === "exiting") {
+                    transform = `translate3d(${photo.x + dir * 150}px, ${photo.y + 95}px, 0) rotate(${
+                      photo.rotate + dir * 20
+                    }deg) scale(0.84)`;
+                    opacity = 0;
+                    transition =
+                      "transform 260ms cubic-bezier(0.4,0,1,1), opacity 220ms ease-in";
+                    transitionDelay = `${idx * 45}ms`;
+                  } else if (deckPhase === "entering-start") {
+                    transform = `translate3d(${photo.x + dir * 80}px, ${photo.y - 135}px, 0) rotate(${
+                      photo.rotate + dir * 16
+                    }deg) scale(1.16)`;
+                    opacity = 0;
+                    transition = "none";
+                    transitionDelay = "0ms";
+                  } else if (deckPhase === "entering-end") {
+                    transform = `translate3d(${photo.x}px, ${photo.y}px, 0) rotate(${photo.rotate}deg) scale(1)`;
+                    opacity = 1;
+                    transition =
+                      "transform 420ms cubic-bezier(0.22,1,0.36,1), opacity 260ms ease-out";
+                    transitionDelay = `${idx * 85}ms`;
+                  }
+
+                  return (
+                    <div
+                      key={photo.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Arrastar foto: ${photo.label}`}
+                      onPointerDown={(e) => handlePointerDown(e, photo)}
+                      onPointerMove={handlePointerMove}
+                      onPointerUp={handlePointerUp}
+                      onPointerCancel={handlePointerUp}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          bringToFront(photo.id);
+                        }
+                      }}
+                      style={{
+                        zIndex: photo.z,
+                        borderColor: photo.borderColor,
+                        transform,
+                        opacity,
+                        transition,
+                        transitionDelay,
+                      }}
+                      className={`absolute left-0 top-0 w-[64%] touch-none select-none overflow-hidden border-2 bg-[#1c1c1c] shadow-[0_20px_45px_rgba(0,0,0,0.85)] sm:w-[66%] ${
+                        isDragging
+                          ? "cursor-grabbing shadow-[0_28px_60px_rgba(249,166,42,0.28)]"
+                          : "cursor-grab"
+                      }`}
+                    >
+                      <SmartPicture
+                        src={photo.src}
+                        alt={photo.caption}
+                        className="pointer-events-none aspect-video w-full"
+                      />
+                      <div
+                        style={{ backgroundColor: photo.barBg, color: photo.barText }}
+                        className="pointer-events-none flex items-center justify-between gap-2 px-3 py-1.5"
+                      >
+                        <span className="truncate font-display-fc text-sm tracking-wider">
+                          {photo.label}
+                        </span>
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#ed0000]" aria-hidden="true" />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </ScrollReveal>
           </div>

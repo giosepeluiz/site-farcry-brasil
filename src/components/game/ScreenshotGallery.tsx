@@ -8,9 +8,11 @@ import {
   X,
   CaretLeft,
   CaretRight,
+  ArrowUpRight,
 } from "@phosphor-icons/react";
 import type { GameScreenshot } from "@/types/game";
 import SmartPicture from "@/components/SmartPicture";
+import { SteamIcon, XboxIcon, PlayStationIcon } from "@/components/BrandIcons";
 
 export default function ScreenshotGallery({
   screenshots,
@@ -141,10 +143,12 @@ export default function ScreenshotGallery({
                     </button>
                   )}
 
-                  <img
+                  <SmartPicture
                     src={currentImage.src}
                     alt={currentImage.alt}
-                    className="max-h-[78vh] w-auto rounded-xl border border-fc-cream/15 object-contain shadow-2xl"
+                    loading="eager"
+                    className="max-h-[75vh] w-auto"
+                    imgClassName="max-h-[75vh] w-auto rounded-xl border border-fc-cream/15 object-contain shadow-2xl"
                   />
 
                   {realScreenshots.length > 1 && (
@@ -161,11 +165,40 @@ export default function ScreenshotGallery({
                   )}
                 </div>
 
-                <div className="mt-4 flex items-center gap-3 text-center text-sm text-fc-cream/85">
-                  <span>{currentImage.caption ?? currentImage.alt}</span>
-                  <span className="text-xs text-fc-muted">
-                    ({(activeIdx ?? 0) + 1} / {realScreenshots.length})
-                  </span>
+                {/* Legenda + Créditos (somente na visualização ampliada) */}
+                <div className="mt-4 flex flex-col items-center gap-2 text-center">
+                  <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-fc-cream/90">
+                    <span>{currentImage.caption ?? currentImage.alt}</span>
+                    <span className="text-xs text-fc-muted">
+                      ({(activeIdx ?? 0) + 1} / {realScreenshots.length})
+                    </span>
+                  </div>
+
+                  {currentImage.credit && (
+                    <a
+                      href={currentImage.credit.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#e8e3ce]/20 bg-[#1c1c1c]/90 px-3.5 py-1.5 text-xs font-semibold text-[#e8e3ce]/85 transition-colors hover:border-[#f9a62a] hover:text-[#f9a62a]"
+                    >
+                      {currentImage.credit.platform === "Xbox" ? (
+                        <XboxIcon className="h-3.5 w-3.5 text-[#52b043]" />
+                      ) : currentImage.credit.platform === "PlayStation" ? (
+                        <PlayStationIcon className="h-3.5 w-3.5 text-[#3b82f6]" />
+                      ) : (
+                        <SteamIcon className="h-3.5 w-3.5 text-[#66c0f4]" />
+                      )}
+                      <span>
+                        Captura por <strong className="text-white">{currentImage.credit.author}</strong>{" "}
+                        {currentImage.credit.platform === "Xbox"
+                          ? "(Xbox)"
+                          : currentImage.credit.platform === "PlayStation"
+                            ? "(PlayStation)"
+                            : `no ${currentImage.credit.platform ?? "Steam"}`}
+                      </span>
+                      <ArrowUpRight weight="bold" className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </div>
             )}

@@ -27,11 +27,11 @@ export default function Footer() {
               href="https://www.facebook.com/groups/farcrybrasil"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-fc-cream/15 bg-fc-surface px-3.5 py-2 text-xs font-semibold text-fc-cream transition-colors hover:border-fc-yellow/60 hover:text-fc-yellow"
+              className="fc-cut-sm group inline-flex -rotate-[1.2deg] items-center gap-2 border border-[#f9a62a]/70 bg-[#1c1c1c] px-4 py-2 font-display-fc text-lg uppercase tracking-wider text-[#f9a62a] shadow-[3px_3px_0_0_#ed0000] transition-all duration-200 hover:rotate-[0.8deg] hover:-translate-y-0.5 hover:border-[#ed0000] hover:bg-[#f9a62a] hover:text-[#141414] hover:shadow-[3px_3px_0_0_#e8e3ce]"
             >
-              <FacebookIcon className="h-4 w-4 text-[#3b82f6]" />
+              <FacebookIcon className="h-4 w-4 text-[#f9a62a] transition-colors group-hover:text-[#141414]" />
               <span>Grupo Oficial no Facebook</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight weight="bold" className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
@@ -61,13 +61,17 @@ export default function Footer() {
               type="button"
               onClick={() => setPetChorizo((prev) => !prev)}
               aria-label="Fazer carinho no Chorizo"
-              className="group relative flex flex-col items-center rounded-xl border border-fc-cream/10 bg-fc-surface/60 px-4 py-2 transition-colors hover:border-fc-yellow/40"
+              className="fc-cut group relative flex rotate-[1.6deg] flex-col items-center border border-[#f9a62a]/40 bg-[#1c1c1c] px-5 py-2.5 shadow-[4px_4px_0_0_#ed0000] transition-all duration-200 hover:-rotate-[1deg] hover:-translate-y-0.5 hover:border-[#f9a62a] hover:shadow-[4px_4px_0_0_#f9a62a]"
             >
               <div
                 className={`chorizo-sprite scale-75 -my-4 ${petChorizo ? "is-active" : ""}`}
                 aria-hidden="true"
               />
-              <span className="text-[11px] font-medium text-fc-muted group-hover:text-fc-yellow">
+              <span
+                className={`font-display-fc text-sm uppercase tracking-wider transition-colors ${
+                  petChorizo ? "text-[#f9a62a]" : "text-[#e8e3ce]/75 group-hover:text-[#f9a62a]"
+                }`}
+              >
                 {petChorizo ? "Chorizo ficou feliz!" : "Passe o mouse ou clique no Chorizo"}
               </span>
             </button>

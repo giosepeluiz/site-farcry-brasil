@@ -39,6 +39,11 @@ export interface GameScreenshot {
   alt: string;
   caption?: string;
   placeholder?: boolean;
+  credit?: {
+    author: string;
+    url: string;
+    platform?: "Steam" | "Xbox" | "PlayStation";
+  };
 }
 
 export interface GameSectionListItem {
@@ -68,6 +73,14 @@ export interface GameCharacter {
   videoPlaybackRate?: number;
 }
 
+export interface GameSpotlight {
+  src: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  alt: string;
+}
+
 export interface GameItem {
   id: number;
   uid: string;
@@ -79,6 +92,7 @@ export interface GameItem {
   hasAltLogo: boolean;
   villainImage?: string;
   villainName?: string;
+  spotlight?: GameSpotlight;
   trailer?: string;
   platforms: string[];
   hasSongs: boolean;
