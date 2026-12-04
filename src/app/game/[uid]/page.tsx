@@ -16,18 +16,21 @@ import {
   Skull,
   Buildings,
   BookOpenText,
+  PuzzlePiece,
 } from "@phosphor-icons/react/dist/ssr";
 import { games, getAdjacentGames, getGameByUid } from "@/data/games";
 import { charactersByGame } from "@/data/characters";
 import { curatedScreenshotsByCover } from "@/data/screenshots";
 import { getSongsByGameId } from "@/data/songs";
 import { getBooksByGameUid, bookCategoryMeta } from "@/data/books";
+import { getDlcsByGameUid } from "@/data/dlcs";
 import SmartPicture from "@/components/SmartPicture";
 import StoreSection from "@/components/game/StoreSection";
 import SpoilerSection from "@/components/game/SpoilerSection";
 import ScreenshotGallery from "@/components/game/ScreenshotGallery";
 import GameVideoPlayer from "@/components/game/GameVideoPlayer";
 import CharacterSection from "@/components/game/CharacterSection";
+import GameDlcsSection from "@/components/game/GameDlcsSection";
 import ParallaxLayer from "@/components/motion/ParallaxSection";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 
@@ -69,6 +72,7 @@ export default async function GamePage({
   const gameCharacters = charactersByGame[game.uid] ?? [];
   const gameScreenshots = curatedScreenshotsByCover[game.cover] ?? game.screenshots;
   const gameBooks = getBooksByGameUid(game.uid);
+  const gameDlcs = getDlcsByGameUid(game.uid);
 
   return (
     <main
@@ -216,6 +220,16 @@ export default async function GamePage({
                   <span>Trilha Sonora</span>
                 </Link>
               )}
+
+              {gameDlcs.length > 0 && (
+                <a
+                  href="#dlcs"
+                  className="fc-cut inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 border-2 border-[#e8e3ce]/30 bg-[#1c1c1c]/85 px-5 py-3 font-display-fc text-2xl tracking-wider text-[#e8e3ce] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#ed0000] hover:bg-[#ed0000] hover:text-white sm:w-auto"
+                >
+                  <PuzzlePiece weight="fill" className="h-5 w-5 text-[#f9a62a]" aria-hidden="true" />
+                  <span>DLCs ({gameDlcs.length})</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -359,6 +373,13 @@ export default async function GamePage({
                   </ScrollReveal>
                 ))}
               </div>
+
+              {/* DLCs & Expansões com missões (sempre visível na página do jogo) */}
+              {gameDlcs.length > 0 && (
+                <ScrollReveal direction="up">
+                  <GameDlcsSection dlcs={gameDlcs} gameTitle={game.title} />
+                </ScrollReveal>
+              )}
 
               {/* Personagens Principais com vídeos e lore (Comics + Wiki) */}
               {gameCharacters.length > 0 && (

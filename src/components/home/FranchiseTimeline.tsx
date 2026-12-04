@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   MagnifyingGlass,
@@ -11,9 +11,11 @@ import {
   Crosshair,
   FunnelSimple,
   CaretDown,
+  PuzzlePiece,
 } from "@phosphor-icons/react";
 import { games } from "@/data/games";
-import type { GameCategory } from "@/types/game";
+import { dlcs, dlcKindMeta, type DlcItem } from "@/data/dlcs";
+import type { GameCategory, GameItem } from "@/types/game";
 import SmartPicture from "@/components/SmartPicture";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import { cn } from "@/lib/utils";
@@ -33,25 +35,117 @@ const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
   { value: "remaster", label: "Remasters" },
 ];
 
+/** Datas ISO para intercalar jogos e DLCs na ordem cronológica exata */
+const GAME_SORT_DATES: Record<string, string> = {
+  farcry: "2004-03-23",
+  "fc-instincts": "2005-09-27",
+  "fc-evolution": "2006-03-27.1",
+  "fc-predator": "2006-03-27.2",
+  "fc-vengeance": "2006-12-12",
+  "fc-paradise-lost": "2007-10-10",
+  "farcry-2": "2008-10-21",
+  "farcry-3": "2012-11-29.0",
+  "fc-blood-dragon": "2013-04-30",
+  "fc-classic": "2014-02-12",
+  "farcry-4": "2014-11-18",
+  "fc-primal": "2016-02-23.0",
+  "farcry-5": "2018-03-27",
+  "fc3-classic": "2018-05-29",
+  "fc-new-dawn": "2019-02-15",
+  "fc-vr": "2021-06-10",
+  "farcry-6": "2021-10-07",
+};
+
+type TimelineEntry =
+  | { entryType: "game"; sortDate: string; game: GameItem }
+  | { entryType: "dlc"; sortDate: string; dlc: DlcItem };
+
+const parentCategoryMap: Record<string, GameCategory> = Object.fromEntries(
+  games.map((g) => [g.uid, g.category]),
+);
+
 export default function FranchiseTimeline() {
   const [filter, setFilter] = useState<FilterValue>("all");
   const [filterMenuOpen, setFilterMenuOpen] = useState(false);
+  const [showDlcs, setShowDlcs] = useState(false);
   const [query, setQuery] = useState("");
+  const filterPopoverRef = useRef<HTMLDivElement>(null);
 
-  const filteredGames = useMemo(() => {
+  useEffect(() => {
+    if (!filterMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (filterPopoverRef.current && !filterPopoverRef.current.contains(e.target as Node)) {
+        setFilterMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFilterMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [filterMenuOpen]);
+
+  const hasActiveFilter = filter !== "all" || query.trim().length > 0;
+
+  const timelineEntries = useMemo<TimelineEntry[]>(() => {
     const q = query.trim().toLowerCase();
-    return games.filter((g) => {
-      if (filter !== "all" && g.category !== filter) return false;
-      if (!q) return true;
-      return (
-        g.title.toLowerCase().includes(q) ||
-        String(g.year).includes(q) ||
-        g.specs.setting.toLowerCase().includes(q) ||
-        g.specs.antagonist.toLowerCase().includes(q) ||
-        g.platforms.some((p) => p.toLowerCase().includes(q))
-      );
-    });
-  }, [filter, query]);
+
+    const gameEntries: TimelineEntry[] = games
+      .filter((g) => {
+        if (filter !== "all" && g.category !== filter) return false;
+        if (!q) return true;
+        return (
+          g.title.toLowerCase().includes(q) ||
+          String(g.year).includes(q) ||
+          g.specs.setting.toLowerCase().includes(q) ||
+          g.specs.antagonist.toLowerCase().includes(q) ||
+          g.platforms.some((p) => p.toLowerCase().includes(q))
+        );
+      })
+      .map((game) => ({
+        entryType: "game" as const,
+        sortDate: GAME_SORT_DATES[game.uid] ?? `${game.year}-01-01`,
+        game,
+      }));
+
+    if (!showDlcs) {
+      return gameEntries;
+    }
+
+    const dlcEntries: TimelineEntry[] = dlcs
+      .filter((d) => {
+        if (filter !== "all") {
+          const parentCat = parentCategoryMap[d.parentGameUid];
+          if (parentCat !== filter) return false;
+        }
+        if (!q) return true;
+        return (
+          d.title.toLowerCase().includes(q) ||
+          d.shortTitle.toLowerCase().includes(q) ||
+          d.parentGameTitle.toLowerCase().includes(q) ||
+          String(d.year).includes(q) ||
+          d.setting.toLowerCase().includes(q) ||
+          d.protagonist.toLowerCase().includes(q) ||
+          d.synopsis.toLowerCase().includes(q) ||
+          "dlc".includes(q) ||
+          "expansão".includes(q) ||
+          "expansao".includes(q)
+        );
+      })
+      .map((dlc) => ({
+        entryType: "dlc" as const,
+        sortDate: dlc.sortDate,
+        dlc,
+      }));
+
+    return [...gameEntries, ...dlcEntries].sort((a, b) =>
+      a.sortDate.localeCompare(b.sortDate),
+    );
+  }, [filter, query, showDlcs]);
 
   return (
     <section
@@ -64,20 +158,21 @@ export default function FranchiseTimeline() {
         className="pointer-events-none absolute right-0 top-10 select-none font-display-fc text-[12rem] leading-none text-[#f9a62a]/[0.04] sm:text-[18rem]"
         aria-hidden="true"
       >
-        2004—2021
+        {showDlcs ? "2004—2022" : "2004—2021"}
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header + Controls */}
         <ScrollReveal
           direction="up"
-          className="relative z-30 mb-14 flex flex-col gap-6 border-b-2 border-[#f9a62a]/30 pb-8 lg:flex-row lg:items-end lg:justify-between"
+          className="relative z-30 mb-14 flex flex-col gap-6 border-b-2 border-[#f9a62a]/30 pb-8 md:flex-row md:items-end md:justify-between"
         >
           <div>
             <div className="inline-flex -rotate-1 items-center gap-2 bg-[#f9a62a] px-3 py-0.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#1c1c1c]">
               <Crosshair weight="bold" className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Arquivo da Franquia</span>
             </div>
+
             <h2
               id="timeline-heading"
               className="fc-title-hover font-display-fc mt-2 text-5xl leading-none text-[#e8e3ce] sm:text-6xl lg:text-7xl cursor-default"
@@ -86,47 +181,34 @@ export default function FranchiseTimeline() {
             </h2>
           </div>
 
-          {/* Filter Buttons & Search */}
+          {/* Unified Compact Controls: Filtrar Popover + Switch Expansões */}
           <div className="flex flex-wrap items-center gap-3">
-            {/* Desktop single-line buttons (never wraps onto 2 lines) */}
-            <div
-              className="hidden xl:flex flex-nowrap gap-2"
-              role="group"
-              aria-label="Filtrar por categoria"
-            >
-              {FILTER_OPTIONS.map((btn) => {
-                const active = filter === btn.value;
-                return (
-                  <button
-                    key={btn.value}
-                    type="button"
-                    onClick={() => setFilter(btn.value)}
-                    aria-pressed={active}
-                    className={cn(
-                      "fc-cut-sm min-h-[42px] shrink-0 whitespace-nowrap px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition-all",
-                      active
-                        ? "bg-[#f9a62a] text-[#1c1c1c]"
-                        : "border border-[#e8e3ce]/20 bg-[#1c1c1c] text-[#e8e3ce]/85 hover:border-[#ed0000] hover:bg-[#ed0000] hover:text-white",
-                    )}
-                  >
-                    {btn.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Compact Dropdown Menu below xl so filters never wrap */}
-            <div className="relative xl:hidden">
+            {/* Filtrar Dropdown Button (Categorias + Busca) */}
+            <div ref={filterPopoverRef} className="relative">
               <button
                 type="button"
                 onClick={() => setFilterMenuOpen((prev) => !prev)}
                 aria-expanded={filterMenuOpen}
-                className="fc-cut-sm inline-flex min-h-[42px] items-center gap-2 border border-[#f9a62a]/60 bg-[#1c1c1c] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#f9a62a] shadow-[3px_3px_0_0_#ed0000] transition-colors hover:bg-[#f9a62a] hover:text-[#141414]"
+                aria-haspopup="true"
+                className={cn(
+                  "fc-cut-sm inline-flex min-h-[42px] items-center gap-2 border px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition-all",
+                  filterMenuOpen || hasActiveFilter
+                    ? "border-[#f9a62a] bg-[#f9a62a] text-[#141414] shadow-[3px_3px_0_0_#ed0000]"
+                    : "border-[#f9a62a]/60 bg-[#1c1c1c] text-[#f9a62a] shadow-[3px_3px_0_0_#ed0000] hover:bg-[#f9a62a] hover:text-[#141414]",
+                )}
               >
                 <FunnelSimple weight="bold" className="h-4 w-4" aria-hidden="true" />
                 <span>
-                  {FILTER_OPTIONS.find((f) => f.value === filter)?.label ?? "Todos"}
+                  {filter === "all"
+                    ? "Filtrar"
+                    : FILTER_OPTIONS.find((f) => f.value === filter)?.label ?? "Filtrar"}
                 </span>
+                {hasActiveFilter && (
+                  <span
+                    className="ml-0.5 inline-block h-2 w-2 rounded-full bg-[#ed0000]"
+                    aria-label="Filtro ativo"
+                  />
+                )}
                 <CaretDown
                   weight="bold"
                   className={cn("h-3.5 w-3.5 transition-transform", filterMenuOpen && "rotate-180")}
@@ -135,61 +217,155 @@ export default function FranchiseTimeline() {
               </button>
 
               {filterMenuOpen && (
-                <div className="fc-cut absolute left-0 top-full z-50 mt-2 w-52 border border-[#f9a62a]/50 bg-[#1c1c1c] p-1.5 shadow-2xl">
-                  {FILTER_OPTIONS.map((btn) => {
-                    const active = filter === btn.value;
-                    return (
+                <div className="fc-cut absolute left-0 top-full z-50 mt-2.5 w-72 border border-[#f9a62a]/60 bg-[#181818] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] sm:w-80 md:left-auto md:right-0">
+                  {/* Search Input inside Filter Popover */}
+                  <div className="mb-3.5">
+                    <label
+                      htmlFor="timeline-search"
+                      className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#e8e3ce]/55"
+                    >
+                      Buscar jogo, vilão ou local
+                    </label>
+                    <div className="relative">
+                      <MagnifyingGlass
+                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#f9a62a]"
+                        aria-hidden="true"
+                      />
+                      <input
+                        id="timeline-search"
+                        type="search"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Ex.: Vaas, Kyrat, 2018..."
+                        className="h-10 w-full border border-[#e8e3ce]/20 bg-[#111111] pl-9 pr-8 text-sm text-[#e8e3ce] placeholder:text-[#e8e3ce]/40 focus:border-[#f9a62a] focus:outline-none"
+                      />
+                      {query && (
+                        <button
+                          type="button"
+                          onClick={() => setQuery("")}
+                          aria-label="Limpar busca"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#e8e3ce]/60 hover:text-[#f9a62a]"
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Category Options */}
+                  <div>
+                    <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#e8e3ce]/55">
+                      Categoria
+                    </span>
+                    <div className="grid grid-cols-2 gap-1.5" role="group" aria-label="Filtrar por categoria">
+                      {FILTER_OPTIONS.map((btn) => {
+                        const active = filter === btn.value;
+                        return (
+                          <button
+                            key={btn.value}
+                            type="button"
+                            onClick={() => setFilter(btn.value)}
+                            aria-pressed={active}
+                            className={cn(
+                              "fc-cut-sm px-3 py-2 text-left text-xs font-extrabold uppercase tracking-wider transition-colors",
+                              active
+                                ? "bg-[#f9a62a] text-[#141414]"
+                                : "border border-[#e8e3ce]/15 bg-[#111111] text-[#e8e3ce]/85 hover:border-[#ed0000] hover:text-[#f9a62a]",
+                            )}
+                          >
+                            {btn.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Clear & Close Footer */}
+                  {hasActiveFilter && (
+                    <div className="mt-3.5 flex items-center justify-between border-t border-[#e8e3ce]/12 pt-3">
                       <button
-                        key={btn.value}
                         type="button"
                         onClick={() => {
-                          setFilter(btn.value);
-                          setFilterMenuOpen(false);
+                          setFilter("all");
+                          setQuery("");
                         }}
-                        className={cn(
-                          "block w-full px-3 py-2 text-left text-xs font-extrabold uppercase tracking-wider transition-colors",
-                          active
-                            ? "bg-[#f9a62a] text-[#141414]"
-                            : "text-[#e8e3ce]/85 hover:bg-white/5 hover:text-[#f9a62a]",
-                        )}
+                        className="text-[11px] font-extrabold uppercase tracking-wider text-[#ed0000] hover:text-[#f9a62a]"
                       >
-                        {btn.label}
+                        Limpar filtros
                       </button>
-                    );
-                  })}
+                      <button
+                        type="button"
+                        onClick={() => setFilterMenuOpen(false)}
+                        className="text-[11px] font-extrabold uppercase tracking-wider text-[#e8e3ce]/70 hover:text-[#e8e3ce]"
+                      >
+                        Aplicar
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
 
-            <div className="relative">
-              <MagnifyingGlass
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#f9a62a]"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar jogo, vilão, local..."
-                aria-label="Buscar jogos na linha do tempo"
-                className="h-10 w-full border border-[#e8e3ce]/20 bg-[#1c1c1c] pl-9 pr-8 text-sm text-[#e8e3ce] placeholder:text-[#e8e3ce]/45 focus:border-[#f9a62a] focus:outline-none sm:w-56"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  aria-label="Limpar busca"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#e8e3ce]/60 hover:text-[#f9a62a]"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
+            {/* Switch Expansões (OFF by default) */}
+            <button
+              type="button"
+              role="switch"
+              aria-checked={showDlcs}
+              onClick={() => setShowDlcs((prev) => !prev)}
+              className={cn(
+                "fc-cut-sm group inline-flex min-h-[42px] items-center gap-2.5 border px-3.5 py-2 text-left transition-all duration-200",
+                showDlcs
+                  ? "border-[#ed0000] bg-[#ed0000]/15 text-[#e8e3ce] shadow-[3px_3px_0_0_#ed0000]"
+                  : "border-[#e8e3ce]/25 bg-[#1c1c1c] text-[#e8e3ce]/80 hover:border-[#f9a62a]/60 hover:text-[#e8e3ce]",
               )}
-            </div>
+            >
+              {/* Switch Track & Thumb */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors duration-200",
+                  showDlcs
+                    ? "border-[#f9a62a] bg-[#ed0000]"
+                    : "border-[#e8e3ce]/25 bg-[#111111]",
+                )}
+              >
+                <span
+                  className={cn(
+                    "inline-block h-3.5 w-3.5 rounded-full transition-transform duration-200",
+                    showDlcs
+                      ? "translate-x-[17px] bg-[#f9a62a] shadow-[0_0_8px_rgba(249,166,42,0.8)]"
+                      : "translate-x-[2px] bg-[#e8e3ce]/55",
+                  )}
+                />
+              </span>
+
+              <span className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider">
+                <PuzzlePiece
+                  weight="fill"
+                  className={cn(
+                    "h-3.5 w-3.5 transition-colors",
+                    showDlcs ? "text-[#f9a62a]" : "text-[#e8e3ce]/50",
+                  )}
+                  aria-hidden="true"
+                />
+                <span>Expansões</span>
+                <span
+                  className={cn(
+                    "px-1.5 py-0.5 text-[10px] leading-none font-black",
+                    showDlcs
+                      ? "bg-[#f9a62a] text-[#141414]"
+                      : "bg-[#e8e3ce]/10 text-[#e8e3ce]/60",
+                  )}
+                >
+                  +{dlcs.length}
+                </span>
+              </span>
+            </button>
           </div>
         </ScrollReveal>
 
         {/* Empty State */}
-        {filteredGames.length === 0 ? (
+        {timelineEntries.length === 0 ? (
           <div className="fc-cut border border-[#ed0000]/40 bg-[#1c1c1c] p-12 text-center">
             <p className="font-display-fc text-3xl text-[#e8e3ce]">
               Nenhum capítulo encontrado para &ldquo;{query}&rdquo;
@@ -215,8 +391,144 @@ export default function FranchiseTimeline() {
             />
 
             <ol className="space-y-8 sm:space-y-10 lg:space-y-14">
-              {filteredGames.map((game, index) => {
+              {timelineEntries.map((entry, index) => {
                 const isLeft = index % 2 === 0;
+
+                if (entry.entryType === "dlc") {
+                  const { dlc } = entry;
+                  const kindMeta = dlcKindMeta[dlc.kind];
+
+                  return (
+                    <li
+                      key={`dlc-${dlc.id}`}
+                      className="relative pl-9 sm:pl-12 lg:grid lg:grid-cols-2 lg:gap-14 lg:pl-0"
+                    >
+                      {/* Smaller Crimson/Accent Diamond Node for DLCs */}
+                      <div
+                        className="absolute left-3 top-8 z-10 h-3 w-3 -translate-x-1/2 rotate-45 border-2 border-[#141414] sm:left-5 sm:top-10 sm:h-3.5 sm:w-3.5 lg:left-1/2"
+                        style={{
+                          backgroundColor: kindMeta.borderColor,
+                          boxShadow: `0 0 14px ${kindMeta.borderColor}aa`,
+                        }}
+                        aria-hidden="true"
+                      />
+
+                      {/* Horizontal Dashed Connector on Desktop */}
+                      <div
+                        className={cn(
+                          "pointer-events-none absolute top-[46px] hidden h-0.5 w-8 border-t-2 border-dashed lg:block",
+                          isLeft ? "right-1/2 mr-2" : "left-1/2 ml-2",
+                        )}
+                        style={{ borderColor: kindMeta.borderColor }}
+                        aria-hidden="true"
+                      />
+
+                      <div
+                        className={cn(
+                          isLeft ? "lg:col-start-1 lg:pr-2" : "lg:col-start-2 lg:pl-2",
+                        )}
+                      >
+                        <ScrollReveal direction={isLeft ? "left" : "right"}>
+                          <Link
+                            href={`/game/${dlc.parentGameUid}#${dlc.id}`}
+                            style={{ borderLeftColor: kindMeta.borderColor }}
+                            className={cn(
+                              "group relative flex flex-col gap-4 overflow-hidden border border-[#e8e3ce]/12 border-l-4 bg-[#18181b] p-4 shadow-[0_12px_30px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-1 hover:rotate-0 hover:border-[#f9a62a] hover:shadow-[0_18px_40px_rgba(249,166,42,0.18)] sm:flex-row sm:items-stretch sm:gap-5 sm:p-5 fc-cut",
+                              isLeft ? "sm:-rotate-[0.45deg]" : "sm:rotate-[0.45deg]",
+                            )}
+                          >
+                            {/* Subtle Parent Game Landscape Backdrop */}
+                            <SmartPicture
+                              src={`/images/assets/landscapes/bg-${dlc.parentGameCover}.jpg`}
+                              alt=""
+                              className="pointer-events-none absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-25"
+                            />
+                            <div
+                              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#18181b] via-[#18181b]/92 to-[#18181b]/80"
+                              aria-hidden="true"
+                            />
+
+                            {/* Giant Faded Year Watermark */}
+                            <span
+                              className="pointer-events-none absolute -bottom-4 right-3 select-none font-display-fc text-8xl leading-none text-[#e8e3ce]/[0.04] transition-colors group-hover:text-[#f9a62a]/12"
+                              aria-hidden="true"
+                            >
+                              {dlc.year}
+                            </span>
+
+                            {/* DLC Cover Framed 3:4 */}
+                            <div className="relative z-10 aspect-[3/4] w-28 shrink-0 overflow-hidden border-2 border-[#e8e3ce]/20 bg-black shadow-lg sm:w-32">
+                              <SmartPicture
+                                src={dlc.cover}
+                                alt={`Capa de ${dlc.title}`}
+                                className="h-full w-full"
+                                imgClassName="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                              />
+                              <img
+                                src="/images/assets/cover-overlay.png"
+                                alt=""
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 mix-blend-multiply"
+                              />
+                              <span
+                                style={{
+                                  backgroundColor: kindMeta.badgeBg,
+                                  color: kindMeta.badgeText,
+                                }}
+                                className="absolute -left-1 top-2 -rotate-3 px-2 py-0.5 font-display-fc text-sm tracking-wider shadow"
+                              >
+                                {dlc.year}
+                              </span>
+                            </div>
+
+                            {/* DLC Content */}
+                            <div className="relative z-10 flex flex-1 flex-col justify-between gap-3">
+                              <div>
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span
+                                    style={{
+                                      backgroundColor: kindMeta.badgeBg,
+                                      color: kindMeta.badgeText,
+                                    }}
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest"
+                                  >
+                                    <PuzzlePiece weight="fill" className="h-3 w-3" aria-hidden="true" />
+                                    {kindMeta.label}
+                                  </span>
+                                  <span className="text-xs font-medium text-[#e8e3ce]/60">
+                                    {dlc.release}
+                                  </span>
+                                </div>
+
+                                <h3 className="font-display-fc mt-2 text-3xl leading-none text-[#e8e3ce] transition-colors group-hover:text-[#f9a62a] sm:text-4xl">
+                                  {dlc.shortTitle}
+                                </h3>
+
+                                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#e8e3ce]/75">
+                                  {dlc.synopsis}
+                                </p>
+                              </div>
+
+                              {/* Anchor Footer linking to Parent Game Page */}
+                              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e3ce]/12 pt-3">
+                                <span className="border border-[#e8e3ce]/20 bg-[#141414]/80 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#e8e3ce]/80">
+                                  {dlc.parentGameTitle}
+                                </span>
+
+                                <span className="inline-flex items-center gap-1 font-display-fc text-lg tracking-wider text-[#f9a62a] transition-transform group-hover:translate-x-1 group-hover:text-[#ed0000]">
+                                  <span>Ver DLC no Dossiê</span>
+                                  <ArrowRight weight="bold" className="h-4 w-4" aria-hidden="true" />
+                                </span>
+                              </div>
+                            </div>
+                          </Link>
+                        </ScrollReveal>
+                      </div>
+                    </li>
+                  );
+                }
+
+                const { game } = entry;
                 const canBuy = game.availability.stores.length > 0;
 
                 return (
