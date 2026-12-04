@@ -157,11 +157,11 @@ export default function Navbar() {
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
-                          "fc-cut-sm flex min-h-[46px] items-center gap-3 border border-[#e8e3ce]/15 bg-[#1c1c1c] px-4 py-2.5 font-display-fc text-xl uppercase tracking-wider text-[#e8e3ce]/90 transition-all hover:border-[#f9a62a] hover:text-[#f9a62a]",
+                          "fc-cut-sm flex min-h-[40px] items-center gap-2.5 border border-[#e8e3ce]/15 bg-[#1c1c1c] px-3.5 py-2 font-display-fc text-lg uppercase tracking-wider text-[#e8e3ce]/90 transition-all hover:border-[#f9a62a] hover:text-[#f9a62a]",
                           item.chaosClass,
                         )}
                       >
-                        <Icon className="h-5 w-5 text-[#f9a62a]" aria-hidden="true" />
+                        <Icon className="h-4 w-4 text-[#f9a62a]" aria-hidden="true" />
                         <span>{item.label}</span>
                       </Link>
                     );
@@ -172,7 +172,7 @@ export default function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMobileOpen(false)}
-                    className="fc-cut-sm mt-4 flex min-h-[46px] rotate-1 items-center justify-center gap-2 bg-[#f9a62a] px-4 py-3 font-display-fc text-xl uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_0_#ed0000] transition-colors hover:bg-[#ed0000] hover:text-white"
+                    className="fc-cut-sm mt-3 flex min-h-[40px] rotate-1 items-center justify-center gap-2 bg-[#f9a62a] px-4 py-2 font-display-fc text-lg uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_0_#ed0000] transition-colors hover:bg-[#ed0000] hover:text-white"
                   >
                     <FacebookIcon className="h-4 w-4" />
                     <span>Grupo Oficial no Facebook</span>

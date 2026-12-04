@@ -67,7 +67,7 @@ export default function StoreSection({ availability }: { availability: GameAvail
                 href={store.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`fc-cut-sm flex min-h-[48px] items-center justify-between gap-3 border border-[#e8e3ce]/15 bg-[#141414] px-4 py-3 text-sm font-bold text-[#e8e3ce] transition-all hover:-translate-y-0.5 ${meta.hoverClass}`}
+                className={`fc-cut-sm flex min-h-[42px] items-center justify-between gap-3 border border-[#e8e3ce]/15 bg-[#141414] px-3.5 py-2 text-xs font-bold text-[#e8e3ce] transition-all hover:-translate-y-0.5 sm:min-h-[48px] sm:px-4 sm:py-3 sm:text-sm ${meta.hoverClass}`}
               >
                 <div className="flex items-center gap-3">
                   <Icon className="h-5 w-5 shrink-0 text-[#f9a62a]" />

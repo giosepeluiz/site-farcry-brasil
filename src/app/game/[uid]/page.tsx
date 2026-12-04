@@ -179,14 +179,14 @@ export default async function GamePage({
             </div>
 
             {/* Angled Tactical Quick Action Buttons */}
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               {game.availability.stores.length > 0 && (
                 <a
                   href="#onde-comprar"
                   style={{ backgroundColor: "var(--game-accent)" }}
-                  className="fc-cut inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 px-6 py-3 font-display-fc text-2xl tracking-wider text-[#141414] shadow-xl transition-transform hover:-translate-y-0.5 hover:brightness-110 sm:w-auto"
+                  className="fc-cut inline-flex min-h-[38px] items-center justify-center gap-2 px-4 py-1.5 font-display-fc text-lg tracking-wider text-[#141414] shadow-xl transition-transform hover:-translate-y-0.5 hover:brightness-110 sm:min-h-[48px] sm:gap-2.5 sm:px-6 sm:py-3 sm:text-2xl"
                 >
-                  <ShoppingBag weight="fill" className="h-5 w-5" aria-hidden="true" />
+                  <ShoppingBag weight="fill" className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   <span>Onde Comprar</span>
                 </a>
               )}
@@ -195,11 +195,11 @@ export default async function GamePage({
                 <a
                   href="#trailer"
                   style={{ borderColor: "var(--game-accent-secondary)" }}
-                  className="fc-cut inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 border-2 bg-[#1c1c1c]/85 px-5 py-3 font-display-fc text-2xl tracking-wider text-[#e8e3ce] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--game-accent-secondary)] hover:text-white sm:w-auto"
+                  className="fc-cut inline-flex min-h-[38px] items-center justify-center gap-2 border-2 bg-[#1c1c1c]/85 px-3.5 py-1.5 font-display-fc text-lg tracking-wider text-[#e8e3ce] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--game-accent-secondary)] hover:text-white sm:min-h-[48px] sm:gap-2.5 sm:px-5 sm:py-3 sm:text-2xl"
                 >
                   <Play
                     weight="fill"
-                    className="h-4 w-4"
+                    className="h-3.5 w-3.5 sm:h-4 sm:w-4"
                     style={{ color: "var(--game-accent)" }}
                     aria-hidden="true"
                   />
@@ -214,9 +214,9 @@ export default async function GamePage({
                     borderColor: "var(--game-accent)",
                     color: "var(--game-accent)",
                   }}
-                  className="fc-cut inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 border-2 bg-[#1c1c1c]/85 px-5 py-3 font-display-fc text-2xl tracking-wider backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--game-accent)] hover:!text-[#141414] sm:w-auto"
+                  className="fc-cut inline-flex min-h-[38px] items-center justify-center gap-2 border-2 bg-[#1c1c1c]/85 px-3.5 py-1.5 font-display-fc text-lg tracking-wider backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-[var(--game-accent)] hover:!text-[#141414] sm:min-h-[48px] sm:gap-2.5 sm:px-5 sm:py-3 sm:text-2xl"
                 >
-                  <MusicNotes weight="fill" className="h-5 w-5" aria-hidden="true" />
+                  <MusicNotes weight="fill" className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   <span>Trilha Sonora</span>
                 </Link>
               )}
@@ -224,9 +224,9 @@ export default async function GamePage({
               {gameDlcs.length > 0 && (
                 <a
                   href="#dlcs"
-                  className="fc-cut inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 border-2 border-[#e8e3ce]/30 bg-[#1c1c1c]/85 px-5 py-3 font-display-fc text-2xl tracking-wider text-[#e8e3ce] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#ed0000] hover:bg-[#ed0000] hover:text-white sm:w-auto"
+                  className="fc-cut inline-flex min-h-[38px] items-center justify-center gap-2 border-2 border-[#e8e3ce]/30 bg-[#1c1c1c]/85 px-3.5 py-1.5 font-display-fc text-lg tracking-wider text-[#e8e3ce] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#ed0000] hover:bg-[#ed0000] hover:text-white sm:min-h-[48px] sm:gap-2.5 sm:px-5 sm:py-3 sm:text-2xl"
                 >
-                  <PuzzlePiece weight="fill" className="h-5 w-5 text-[#f9a62a]" aria-hidden="true" />
+                  <PuzzlePiece weight="fill" className="h-4 w-4 text-[#f9a62a] sm:h-5 sm:w-5" aria-hidden="true" />
                   <span>DLCs ({gameDlcs.length})</span>
                 </a>
               )}
@@ -541,7 +541,7 @@ export default async function GamePage({
                       <Link
                         href={`/musicas/${songsTargetId}`}
                         style={{ backgroundColor: "var(--game-accent)" }}
-                        className="fc-cut-sm mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-4 py-2.5 font-display-fc text-xl tracking-wider text-[#141414] transition-all hover:brightness-110"
+                        className="fc-cut-sm mt-4 inline-flex min-h-[38px] w-full items-center justify-center gap-2 px-4 py-2 font-display-fc text-lg tracking-wider text-[#141414] transition-all hover:brightness-110 sm:min-h-[44px] sm:py-2.5 sm:text-xl"
                       >
                         <MusicNotes weight="bold" className="h-4 w-4" aria-hidden="true" />
                         <span>Ouvir Trilha Sonora</span>
