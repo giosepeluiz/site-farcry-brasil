@@ -75,3 +75,19 @@ export function FacebookIcon({ className = "w-5 h-5" }: IconProps) {
     </svg>
   );
 }
+
+export function AmazonMusicIcon({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm3.7 13.4c-2.2 1.6-5.4 2.1-8.1 1.1-.4-.2-.2-.7.2-.6 2.4.7 5.2.3 7.3-1 .3-.2.7.2.6.5zm.8-1.4c-.2.3-.6.2-.9 0-1.9-1.2-4.8-1.5-7-.8-.4.1-.7-.4-.3-.6 2.6-.8 5.9-.5 8.1.9.3.1.3.4.1.5zm.2-2.2c-2.3-1.4-6-1.5-8.2-.8-.4.1-.7-.4-.2-.6 2.5-.8 6.6-.6 9.3.9.4.2.1.8-.9.5z" />
+    </svg>
+  );
+}
+
+export function TidalIcon({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M4 5.5 0 9.5l4 4 4-4-4-4zm8 0-4 4 4 4 4-4-4-4zm8 0-4 4 4 4 4-4-4-4zm-8 8-4 4 4 4 4-4-4-4z" />
+    </svg>
+  );
+}

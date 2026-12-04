@@ -8,7 +8,6 @@ import {
   Pause,
   Play,
   ArrowRight,
-  Fire,
 } from "@phosphor-icons/react";
 import { heroGames } from "@/data/games";
 import SmartPicture from "@/components/SmartPicture";
@@ -86,7 +85,6 @@ export default function HeroShowcase() {
           <div className="space-y-5 sm:space-y-6 lg:col-span-8">
             {/* Tilted Raw Stamp */}
             <div className="inline-flex -rotate-1 items-center gap-2 bg-[#ed0000] px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e8e3ce] shadow-lg shadow-[#ed0000]/30 sm:px-4 sm:text-xs fc-cut-sm">
-              <Fire weight="fill" className="h-4 w-4 text-[#f9a62a]" aria-hidden="true" />
               <span>Comunidade Oficial • Far Cry Brasil</span>
             </div>
 

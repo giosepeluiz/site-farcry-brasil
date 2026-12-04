@@ -9,6 +9,8 @@ import {
   ArrowRight,
   X,
   Crosshair,
+  FunnelSimple,
+  CaretDown,
 } from "@phosphor-icons/react";
 import { games } from "@/data/games";
 import type { GameCategory } from "@/types/game";
@@ -24,8 +26,16 @@ const categoryLabels: Record<GameCategory, string> = {
   remaster: "Remaster",
 };
 
+const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
+  { value: "all", label: "Todos" },
+  { value: "main", label: "Série Principal" },
+  { value: "spinoff", label: "Spin-offs" },
+  { value: "remaster", label: "Remasters" },
+];
+
 export default function FranchiseTimeline() {
   const [filter, setFilter] = useState<FilterValue>("all");
+  const [filterMenuOpen, setFilterMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
 
   const filteredGames = useMemo(() => {
@@ -77,20 +87,14 @@ export default function FranchiseTimeline() {
           </div>
 
           {/* Filter Buttons & Search */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Desktop single-line buttons (never wraps onto 2 lines) */}
             <div
-              className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+              className="hidden xl:flex flex-nowrap gap-2"
               role="group"
               aria-label="Filtrar por categoria"
             >
-              {(
-                [
-                  { value: "all", label: "Todos" },
-                  { value: "main", label: "Série Principal" },
-                  { value: "spinoff", label: "Spin-offs" },
-                  { value: "remaster", label: "Remasters" },
-                ] as { value: FilterValue; label: string }[]
-              ).map((btn) => {
+              {FILTER_OPTIONS.map((btn) => {
                 const active = filter === btn.value;
                 return (
                   <button
@@ -99,7 +103,7 @@ export default function FranchiseTimeline() {
                     onClick={() => setFilter(btn.value)}
                     aria-pressed={active}
                     className={cn(
-                      "fc-cut-sm min-h-[42px] shrink-0 px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition-all",
+                      "fc-cut-sm min-h-[42px] shrink-0 whitespace-nowrap px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition-all",
                       active
                         ? "bg-[#f9a62a] text-[#1c1c1c]"
                         : "border border-[#e8e3ce]/20 bg-[#1c1c1c] text-[#e8e3ce]/85 hover:border-[#ed0000] hover:bg-[#ed0000] hover:text-white",
@@ -109,6 +113,52 @@ export default function FranchiseTimeline() {
                   </button>
                 );
               })}
+            </div>
+
+            {/* Compact Dropdown Menu below xl so filters never wrap */}
+            <div className="relative xl:hidden">
+              <button
+                type="button"
+                onClick={() => setFilterMenuOpen((prev) => !prev)}
+                aria-expanded={filterMenuOpen}
+                className="fc-cut-sm inline-flex min-h-[42px] items-center gap-2 border border-[#f9a62a]/60 bg-[#1c1c1c] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#f9a62a] shadow-[3px_3px_0_0_#ed0000] transition-colors hover:bg-[#f9a62a] hover:text-[#141414]"
+              >
+                <FunnelSimple weight="bold" className="h-4 w-4" aria-hidden="true" />
+                <span>
+                  {FILTER_OPTIONS.find((f) => f.value === filter)?.label ?? "Todos"}
+                </span>
+                <CaretDown
+                  weight="bold"
+                  className={cn("h-3.5 w-3.5 transition-transform", filterMenuOpen && "rotate-180")}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {filterMenuOpen && (
+                <div className="fc-cut absolute left-0 top-full z-40 mt-2 w-52 border border-[#f9a62a]/50 bg-[#1c1c1c] p-1.5 shadow-2xl">
+                  {FILTER_OPTIONS.map((btn) => {
+                    const active = filter === btn.value;
+                    return (
+                      <button
+                        key={btn.value}
+                        type="button"
+                        onClick={() => {
+                          setFilter(btn.value);
+                          setFilterMenuOpen(false);
+                        }}
+                        className={cn(
+                          "block w-full px-3 py-2 text-left text-xs font-extrabold uppercase tracking-wider transition-colors",
+                          active
+                            ? "bg-[#f9a62a] text-[#141414]"
+                            : "text-[#e8e3ce]/85 hover:bg-white/5 hover:text-[#f9a62a]",
+                        )}
+                      >
+                        {btn.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className="relative">

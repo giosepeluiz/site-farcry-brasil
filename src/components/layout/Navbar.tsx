@@ -10,6 +10,7 @@ import {
   MusicNotes,
   ClockCounterClockwise,
   House,
+  BookOpenText,
   ArrowUpRight,
 } from "@phosphor-icons/react";
 import { FacebookIcon } from "@/components/BrandIcons";
@@ -33,6 +34,12 @@ const navItems = [
     href: "/musicas",
     icon: MusicNotes,
     chaosClass: "-rotate-[0.9deg] -translate-y-[1px] hover:rotate-[0.8deg]",
+  },
+  {
+    label: "Biblioteca",
+    href: "/biblioteca",
+    icon: BookOpenText,
+    chaosClass: "rotate-[1.1deg] translate-y-[1px] hover:-rotate-[0.7deg]",
   },
 ];
 
@@ -62,7 +69,9 @@ export default function Navbar() {
             const isActive =
               item.href === "/"
                 ? pathname === "/"
-                : item.href.startsWith("/musicas") && pathname.startsWith("/musicas");
+                : item.href.startsWith("/musicas")
+                  ? pathname.startsWith("/musicas")
+                  : item.href.startsWith("/biblioteca") && pathname.startsWith("/biblioteca");
             const Icon = item.icon;
             return (
               <Link

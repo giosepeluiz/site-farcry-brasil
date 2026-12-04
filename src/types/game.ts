@@ -115,5 +115,7 @@ export interface SongPlaylist {
   spotify?: string;
   deezer?: string;
   youtube?: string;
+  amazonMusic?: string;
+  tidal?: string;
   appleMusic?: string;
 }

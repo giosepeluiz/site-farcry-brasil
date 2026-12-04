@@ -19,9 +19,11 @@ import type { PlaylistType } from "@/types/game";
 import SmartPicture from "@/components/SmartPicture";
 import YellowChaosHighlight from "@/components/motion/YellowChaosHighlight";
 import {
+  AmazonMusicIcon,
   AppleMusicIcon,
   DeezerIcon,
   SpotifyIcon,
+  TidalIcon,
   YouTubeIcon,
 } from "@/components/BrandIcons";
 import { cn } from "@/lib/utils";
@@ -124,7 +126,8 @@ export default function SoundtracksHub({ initialSlug }: { initialSlug?: string }
             </h1>
             <p className="text-base leading-relaxed text-fc-cream/80">
               Escolha um capítulo da franquia abaixo para ouvir as trilhas originais, rádios do
-              jogo e álbuns de DLCs diretamente no Spotify, Deezer, YouTube e Apple Music.
+              jogo e álbuns de DLCs diretamente no Spotify, YouTube Music, Deezer, Amazon Music,
+              Tidal e Apple Music.
             </p>
           </div>
 
@@ -290,7 +293,37 @@ export default function SoundtracksHub({ initialSlug }: { initialSlug?: string }
                       >
                         <span className="flex items-center gap-2">
                           <YouTubeIcon className="h-4 w-4 text-[#ff2b2b]" />
-                          YouTube
+                          YT Music
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-fc-muted" aria-hidden="true" />
+                      </a>
+                    )}
+
+                    {playlist.amazonMusic && (
+                      <a
+                        href={playlist.amazonMusic}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[42px] items-center justify-between gap-2 rounded-lg border border-fc-cream/12 bg-fc-bg/75 px-3 py-2 text-xs font-semibold text-fc-cream transition-colors hover:border-[#25d1da] hover:bg-[#25d1da]/15"
+                      >
+                        <span className="flex items-center gap-2">
+                          <AmazonMusicIcon className="h-4 w-4 text-[#25d1da]" />
+                          Amazon Music
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-fc-muted" aria-hidden="true" />
+                      </a>
+                    )}
+
+                    {playlist.tidal && (
+                      <a
+                        href={playlist.tidal}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[42px] items-center justify-between gap-2 rounded-lg border border-fc-cream/12 bg-fc-bg/75 px-3 py-2 text-xs font-semibold text-fc-cream transition-colors hover:border-white hover:bg-white/15"
+                      >
+                        <span className="flex items-center gap-2">
+                          <TidalIcon className="h-4 w-4 text-white" />
+                          Tidal
                         </span>
                         <ArrowUpRight className="h-3.5 w-3.5 text-fc-muted" aria-hidden="true" />
                       </a>

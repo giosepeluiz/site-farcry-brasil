@@ -53,6 +53,12 @@ export default function Footer() {
             >
               Trilhas Sonoras Oficiais
             </Link>
+            <Link
+              href="/biblioteca"
+              className="text-fc-cream/80 transition-colors hover:text-fc-yellow"
+            >
+              Biblioteca (Livros, HQs & Guias)
+            </Link>
           </div>
 
           {/* Chorizo Easter Egg */}

@@ -15,11 +15,13 @@ import {
   User,
   Skull,
   Buildings,
+  BookOpenText,
 } from "@phosphor-icons/react/dist/ssr";
 import { games, getAdjacentGames, getGameByUid } from "@/data/games";
 import { charactersByGame } from "@/data/characters";
 import { curatedScreenshotsByCover } from "@/data/screenshots";
 import { getSongsByGameId } from "@/data/songs";
+import { getBooksByGameUid, bookCategoryMeta } from "@/data/books";
 import SmartPicture from "@/components/SmartPicture";
 import StoreSection from "@/components/game/StoreSection";
 import SpoilerSection from "@/components/game/SpoilerSection";
@@ -66,6 +68,7 @@ export default async function GamePage({
   const gameSongs = game.hasSongs ? getSongsByGameId(songsTargetId) : [];
   const gameCharacters = charactersByGame[game.uid] ?? [];
   const gameScreenshots = curatedScreenshotsByCover[game.cover] ?? game.screenshots;
+  const gameBooks = getBooksByGameUid(game.uid);
 
   return (
     <main
@@ -524,6 +527,72 @@ export default async function GamePage({
                         <MusicNotes weight="bold" className="h-4 w-4" aria-hidden="true" />
                         <span>Ouvir Trilha Sonora</span>
                       </Link>
+                    </section>
+                  </ScrollReveal>
+                )}
+
+                {/* Related Books & Comics Card (anchors directly to /biblioteca#<book-id>) */}
+                {gameBooks.length > 0 && (
+                  <ScrollReveal direction="right" delay={210}>
+                    <section
+                      style={{ borderLeftColor: "var(--game-accent-secondary)" }}
+                      className="fc-cut border-l-4 bg-[#1c1c1c] p-5 shadow-xl sm:p-6"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <BookOpenText
+                            weight="fill"
+                            className="h-5 w-5"
+                            style={{ color: "var(--game-accent)" }}
+                            aria-hidden="true"
+                          />
+                          <h2 className="font-display-fc text-3xl text-[#e8e3ce]">Na Biblioteca</h2>
+                        </div>
+                        <span className="text-xs font-bold text-[#e8e3ce]/55">
+                          {gameBooks.length} {gameBooks.length === 1 ? "item" : "itens"}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 space-y-2.5">
+                        {gameBooks.map((book) => {
+                          const cat = bookCategoryMeta[book.category];
+                          return (
+                            <Link
+                              key={book.id}
+                              href={`/biblioteca#${book.id}`}
+                              className="fc-cut-sm group flex items-center gap-3 border border-[#e8e3ce]/10 bg-[#141414]/90 p-2.5 transition-all hover:-translate-y-0.5 hover:border-[#f9a62a]"
+                            >
+                              <div className="h-16 w-11 shrink-0 overflow-hidden border border-[#e8e3ce]/15 bg-[#1c1c1c]">
+                                <SmartPicture
+                                  src={book.cover}
+                                  alt={book.title}
+                                  className="h-full w-full"
+                                  imgClassName="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <span
+                                  style={{ backgroundColor: cat.badgeBg, color: cat.badgeText }}
+                                  className="inline-block px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider"
+                                >
+                                  {cat.shortLabel}
+                                </span>
+                                <p className="mt-1 line-clamp-1 font-display-fc text-lg leading-tight text-[#e8e3ce] group-hover:text-[#f9a62a]">
+                                  {book.title}
+                                </p>
+                                <span className="text-[11px] text-[#e8e3ce]/55">
+                                  {book.year} • {book.publisher}
+                                </span>
+                              </div>
+                              <ArrowRight
+                                weight="bold"
+                                className="h-4 w-4 shrink-0 text-[#e8e3ce]/40 transition-transform group-hover:translate-x-0.5 group-hover:text-[#f9a62a]"
+                                aria-hidden="true"
+                              />
+                            </Link>
+                          );
+                        })}
+                      </div>
                     </section>
                   </ScrollReveal>
                 )}
