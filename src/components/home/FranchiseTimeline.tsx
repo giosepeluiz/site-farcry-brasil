@@ -71,7 +71,7 @@ export default function FranchiseTimeline() {
         {/* Header + Controls */}
         <ScrollReveal
           direction="up"
-          className="mb-14 flex flex-col gap-6 border-b-2 border-[#f9a62a]/30 pb-8 lg:flex-row lg:items-end lg:justify-between"
+          className="relative z-30 mb-14 flex flex-col gap-6 border-b-2 border-[#f9a62a]/30 pb-8 lg:flex-row lg:items-end lg:justify-between"
         >
           <div>
             <div className="inline-flex -rotate-1 items-center gap-2 bg-[#f9a62a] px-3 py-0.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[#1c1c1c]">
@@ -135,7 +135,7 @@ export default function FranchiseTimeline() {
               </button>
 
               {filterMenuOpen && (
-                <div className="fc-cut absolute left-0 top-full z-40 mt-2 w-52 border border-[#f9a62a]/50 bg-[#1c1c1c] p-1.5 shadow-2xl">
+                <div className="fc-cut absolute left-0 top-full z-50 mt-2 w-52 border border-[#f9a62a]/50 bg-[#1c1c1c] p-1.5 shadow-2xl">
                   {FILTER_OPTIONS.map((btn) => {
                     const active = filter === btn.value;
                     return (
