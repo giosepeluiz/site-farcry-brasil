@@ -86,9 +86,6 @@ export default function VillainsStrip() {
   const goPrev = () => setActiveIdx((prev) => (prev - 1 + total) % total);
   const goNext = () => setActiveIdx((prev) => (prev + 1) % total);
 
-  const prevIdx = (activeIdx - 1 + total) % total;
-  const nextIdx = (activeIdx + 1) % total;
-
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
   };
@@ -135,46 +132,63 @@ export default function VillainsStrip() {
           </p>
         </ScrollReveal>
 
-        {/* Mobile: Infinite Centered Carousel with Side Arrows & Swipe */}
+        {/* Mobile: Animated Infinite Centered Carousel with Side Arrows & Swipe */}
         <div
           className="relative sm:hidden"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <div className="relative flex items-center justify-center py-5">
-            {/* Previous Villain Peek (left) */}
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label={`Ver vilão anterior: ${gamesWithVillains[prevIdx].villainName}`}
-              className="absolute left-0 z-10 w-[44vw] max-w-[170px] -translate-x-5 scale-90 opacity-40 transition-all duration-300 hover:opacity-65 focus:outline-none"
-            >
-              <div className="pointer-events-none">
-                <VillainCard game={gamesWithVillains[prevIdx]} idx={prevIdx} />
-              </div>
-            </button>
+          <div className="relative flex h-[395px] items-center justify-center overflow-hidden py-5">
+            {gamesWithVillains.map((game, idx) => {
+              let offset = idx - activeIdx;
+              if (offset > total / 2) offset -= total;
+              if (offset < -total / 2) offset += total;
 
-            {/* Centered Active Villain */}
-            <div className="relative z-20 w-[68vw] max-w-[265px] transition-all duration-300">
-              <VillainCard
-                key={gamesWithVillains[activeIdx].uid}
-                game={gamesWithVillains[activeIdx]}
-                idx={activeIdx}
-                className="border-[#f9a62a]/70 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
-              />
-            </div>
+              const isCenter = offset === 0;
+              const isSide = Math.abs(offset) === 1;
+              const isHidden = Math.abs(offset) >= 2;
+              const sign = offset < 0 ? -1 : 1;
 
-            {/* Next Villain Peek (right) */}
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label={`Ver próximo vilão: ${gamesWithVillains[nextIdx].villainName}`}
-              className="absolute right-0 z-10 w-[44vw] max-w-[170px] translate-x-5 scale-90 opacity-40 transition-all duration-300 hover:opacity-65 focus:outline-none"
-            >
-              <div className="pointer-events-none">
-                <VillainCard game={gamesWithVillains[nextIdx]} idx={nextIdx} />
-              </div>
-            </button>
+              const tx = isCenter ? 0 : isSide ? sign * 74 : sign * 135;
+              const scale = isCenter ? 1 : isSide ? 0.84 : 0.72;
+              const rot = isCenter ? 0 : isSide ? sign * 3.5 : sign * 6;
+              const opacity = isCenter ? 1 : isSide ? 0.42 : 0;
+              const zIndex = isCenter ? 20 : isSide ? 10 : 0;
+
+              return (
+                <div
+                  key={game.uid}
+                  onClick={
+                    isSide
+                      ? () => setActiveIdx(idx)
+                      : undefined
+                  }
+                  style={{
+                    transform: `translate3d(${tx}%, 0, 0) scale(${scale}) rotate(${rot}deg)`,
+                    opacity,
+                    zIndex,
+                    transition:
+                      "transform 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease",
+                    pointerEvents: isHidden ? "none" : "auto",
+                  }}
+                  className={`absolute w-[68vw] max-w-[265px] will-change-transform ${
+                    isSide ? "cursor-pointer" : ""
+                  }`}
+                >
+                  <div className={isCenter ? "" : "pointer-events-none"}>
+                    <VillainCard
+                      game={game}
+                      idx={idx}
+                      className={
+                        isCenter
+                          ? "border-[#f9a62a]/70 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+                          : ""
+                      }
+                    />
+                  </div>
+                </div>
+              );
+            })}
 
             {/* Left Arrow */}
             <button
