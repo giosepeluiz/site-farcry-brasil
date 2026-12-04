@@ -261,23 +261,23 @@ export default function ChaosManifesto() {
                 destruição criativa. Tudo isso embalado por trilhas sonoras inesquecíveis.
               </p>
 
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:gap-4">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1 sm:gap-4 sm:pt-2">
                 <Link
                   href="/musicas"
-                  className="fc-cut inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-[#ed0000] px-6 py-3 font-display-fc text-2xl tracking-wider text-[#e8e3ce] transition-transform hover:-translate-y-0.5 hover:bg-[#ff1a1a] sm:w-auto"
+                  className="fc-cut inline-flex min-h-[40px] items-center justify-center gap-2 bg-[#ed0000] px-4 py-2 font-display-fc text-lg tracking-wider text-[#e8e3ce] transition-transform hover:-translate-y-0.5 hover:bg-[#ff1a1a] sm:min-h-[48px] sm:gap-2.5 sm:px-6 sm:py-3 sm:text-2xl"
                 >
-                  <MusicNotes weight="fill" className="h-5 w-5 text-[#f9a62a]" aria-hidden="true" />
+                  <MusicNotes weight="fill" className="h-4 w-4 text-[#f9a62a] sm:h-5 sm:w-5" aria-hidden="true" />
                   <span>Ouvir Trilhas Oficiais</span>
-                  <ArrowRight weight="bold" className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight weight="bold" className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </Link>
 
                 <a
                   href="https://www.facebook.com/groups/farcrybrasil"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="fc-cut inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 border-2 border-[#f9a62a] bg-[#1c1c1c]/80 px-6 py-3 font-display-fc text-2xl tracking-wider text-[#f9a62a] transition-all hover:-translate-y-0.5 hover:bg-[#f9a62a] hover:text-[#1c1c1c] sm:w-auto"
+                  className="fc-cut inline-flex min-h-[40px] items-center justify-center gap-2 border-2 border-[#f9a62a] bg-[#1c1c1c]/80 px-4 py-2 font-display-fc text-lg tracking-wider text-[#f9a62a] transition-all hover:-translate-y-0.5 hover:bg-[#f9a62a] hover:text-[#1c1c1c] sm:min-h-[48px] sm:gap-2.5 sm:px-6 sm:py-3 sm:text-2xl"
                 >
-                  <FacebookIcon className="h-5 w-5" />
+                  <FacebookIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                   <span>Entrar na Comunidade</span>
                 </a>
               </div>

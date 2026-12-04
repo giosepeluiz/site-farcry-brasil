@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react";
 import { dlcKindMeta, type DlcItem } from "@/data/dlcs";
 import SmartPicture from "@/components/SmartPicture";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import { cn } from "@/lib/utils";
 
 interface GameDlcsSectionProps {
@@ -85,17 +86,17 @@ export default function GameDlcsSection({ dlcs, gameTitle }: GameDlcsSectionProp
           const isTarget = highlightedId === dlc.id;
 
           return (
-            <article
-              key={dlc.id}
-              id={dlc.id}
-              className={cn(
-                "fc-cut scroll-mt-28 overflow-hidden border bg-[#1c1c1c] p-5 shadow-xl transition-all duration-500 sm:p-6",
-                isTarget
-                  ? "border-[#f9a62a] ring-2 ring-[#f9a62a]/70 shadow-[0_0_35px_rgba(249,166,42,0.28)]"
-                  : "border-[#e8e3ce]/12 hover:border-[#f9a62a]/45",
-              )}
-              style={{ borderLeftWidth: "4px", borderLeftColor: kind.borderColor }}
-            >
+            <ScrollReveal key={dlc.id} direction="up" once>
+              <article
+                id={dlc.id}
+                className={cn(
+                  "fc-cut scroll-mt-28 overflow-hidden border bg-[#1c1c1c] p-5 shadow-xl transition-all duration-500 sm:p-6",
+                  isTarget
+                    ? "border-[#f9a62a] ring-2 ring-[#f9a62a]/70 shadow-[0_0_35px_rgba(249,166,42,0.28)]"
+                    : "border-[#e8e3ce]/12 hover:border-[#f9a62a]/45",
+                )}
+                style={{ borderLeftWidth: "4px", borderLeftColor: kind.borderColor }}
+              >
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
                 {/* Cover 3:4 */}
                 <div className="relative mx-auto aspect-[3/4] w-44 shrink-0 overflow-hidden border-2 border-[#e8e3ce]/20 bg-black shadow-lg sm:mx-0 sm:w-40 md:w-44">
@@ -230,7 +231,8 @@ export default function GameDlcsSection({ dlcs, gameTitle }: GameDlcsSectionProp
                   </div>
                 </div>
               </div>
-            </article>
+              </article>
+            </ScrollReveal>
           );
         })}
       </div>

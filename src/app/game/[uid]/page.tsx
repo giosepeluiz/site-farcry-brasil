@@ -376,9 +376,7 @@ export default async function GamePage({
 
               {/* DLCs & Expansões com missões (sempre visível na página do jogo) */}
               {gameDlcs.length > 0 && (
-                <ScrollReveal direction="up">
-                  <GameDlcsSection dlcs={gameDlcs} gameTitle={game.title} />
-                </ScrollReveal>
+                <GameDlcsSection dlcs={gameDlcs} gameTitle={game.title} />
               )}
 
               {/* Personagens Principais com vídeos e lore (Comics + Wiki) */}

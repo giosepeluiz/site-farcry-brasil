@@ -103,20 +103,20 @@ export default function HeroShowcase() {
             </p>
 
             {/* Ubisoft-Style Angled CTAs */}
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1 sm:gap-4 sm:pt-2">
               <a
                 href="#timeline"
-                className="fc-cut inline-flex min-h-[50px] w-full items-center justify-center gap-3 bg-[#f9a62a] px-7 py-3 font-display-fc text-2xl tracking-wider text-[#1c1c1c] shadow-xl shadow-[#f9a62a]/20 transition-all hover:-translate-y-0.5 hover:bg-[#ffba4d] sm:w-auto sm:px-8"
+                className="fc-cut inline-flex min-h-[40px] items-center justify-center gap-2 bg-[#f9a62a] px-4 py-2 font-display-fc text-lg tracking-wider text-[#1c1c1c] shadow-xl shadow-[#f9a62a]/20 transition-all hover:-translate-y-0.5 hover:bg-[#ffba4d] sm:min-h-[50px] sm:gap-3 sm:px-8 sm:py-3 sm:text-2xl"
               >
                 <span>Explorar Cronologia</span>
-                <ArrowDown weight="bold" className="h-5 w-5" aria-hidden="true" />
+                <ArrowDown weight="bold" className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </a>
 
               <Link
                 href="/musicas"
-                className="fc-cut inline-flex min-h-[50px] w-full items-center justify-center gap-3 border-2 border-[#ed0000] bg-[#1c1c1c]/85 px-6 py-3 font-display-fc text-2xl tracking-wider text-[#e8e3ce] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-[#ed0000] hover:text-white sm:w-auto sm:px-7"
+                className="fc-cut inline-flex min-h-[40px] items-center justify-center gap-2 border-2 border-[#ed0000] bg-[#1c1c1c]/85 px-4 py-2 font-display-fc text-lg tracking-wider text-[#e8e3ce] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-[#ed0000] hover:text-white sm:min-h-[50px] sm:gap-3 sm:px-7 sm:py-3 sm:text-2xl"
               >
-                <MusicNotes weight="fill" className="h-5 w-5 text-[#f9a62a]" aria-hidden="true" />
+                <MusicNotes weight="fill" className="h-4 w-4 text-[#f9a62a] sm:h-5 sm:w-5" aria-hidden="true" />
                 <span>Trilhas Sonoras</span>
               </Link>
             </div>
