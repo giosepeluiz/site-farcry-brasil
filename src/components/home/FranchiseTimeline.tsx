@@ -461,7 +461,7 @@ export default function FranchiseTimeline() {
                             </span>
 
                             {/* DLC Cover Framed 3:4 */}
-                            <div className="relative z-10 aspect-[3/4] w-[72px] shrink-0 overflow-hidden border border-[#e8e3ce]/20 bg-black shadow-lg sm:w-32 sm:border-2">
+                            <div className="relative z-10 aspect-[3/4] w-[72px] shrink-0 self-start overflow-hidden border border-[#e8e3ce]/20 bg-black shadow-lg sm:w-32 sm:border-2">
                               <SmartPicture
                                 src={dlc.cover}
                                 alt={`Capa de ${dlc.title}`}
@@ -516,7 +516,7 @@ export default function FranchiseTimeline() {
                                   {dlc.release}
                                 </p>
 
-                                <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-[#e8e3ce]/75 sm:block">
+                                <p className="mt-2 hidden text-sm leading-relaxed text-[#e8e3ce]/75 sm:line-clamp-2">
                                   {dlc.synopsis}
                                 </p>
                               </div>
@@ -603,7 +603,7 @@ export default function FranchiseTimeline() {
                           </span>
 
                           {/* Cover Framed with Grunge Overlay */}
-                          <div className="relative z-10 aspect-[3/4] w-[72px] shrink-0 overflow-hidden border border-[#e8e3ce]/20 bg-black shadow-lg sm:w-32 sm:border-2">
+                          <div className="relative z-10 aspect-[3/4] w-[72px] shrink-0 self-start overflow-hidden border border-[#e8e3ce]/20 bg-black shadow-lg sm:w-32 sm:border-2">
                             <SmartPicture
                               src={`/images/covers/cover-${game.cover}.jpg`}
                               alt={`Capa de ${game.title}`}
@@ -648,7 +648,7 @@ export default function FranchiseTimeline() {
                                 {game.release}
                               </p>
 
-                              <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-[#e8e3ce]/80 sm:block">
+                              <p className="mt-2 hidden text-sm leading-relaxed text-[#e8e3ce]/80 sm:line-clamp-2">
                                 {game.description}
                               </p>
                             </div>
