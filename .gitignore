@@ -38,3 +38,8 @@ next-env.d.ts
 *~lock~
 *.afphoto
 *.afdesign
+
+# trailer videos (embedded from Google Drive to stay under Vercel deploy limits)
+/public/videos/trailer-*.mp4
+/public/videos/optimized/
+desktop.ini

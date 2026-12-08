@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Play } from "@phosphor-icons/react";
+import { TRAILER_DRIVE_IDS } from "@/data/trailers";
 import SmartPicture from "@/components/SmartPicture";
 
 export default function GameVideoPlayer({
@@ -12,6 +13,17 @@ export default function GameVideoPlayer({
   title: string;
 }) {
   const [started, setStarted] = useState(false);
+  const [fallbackToEmbed, setFallbackToEmbed] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const driveId = TRAILER_DRIVE_IDS[trailer];
+  const sameOriginStreamUrl = driveId ? `/api/trailer/${trailer}` : null;
+
+  useEffect(() => {
+    if (started && !fallbackToEmbed && sameOriginStreamUrl && videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  }, [started, fallbackToEmbed, sameOriginStreamUrl]);
 
   return (
     <div id="trailer" className="scroll-mt-24 space-y-4">
@@ -54,11 +66,34 @@ export default function GameVideoPlayer({
               </span>
             </div>
           </button>
-        ) : (
+        ) : driveId && fallbackToEmbed ? (
+          <iframe
+            src={`https://drive.google.com/file/d/${driveId}/preview`}
+            title={`Trailer oficial de ${title}`}
+            className="h-full w-full border-0 bg-black"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+          />
+        ) : sameOriginStreamUrl ? (
           <video
-            className="h-full w-full object-contain bg-black"
+            ref={videoRef}
+            className="h-full w-full bg-black object-contain"
             controls
             autoPlay
+            playsInline
+            preload="auto"
+            poster={`/videos/covers/${trailer}.jpg`}
+            src={sameOriginStreamUrl}
+            onError={() => setFallbackToEmbed(true)}
+          >
+            Seu navegador não suporta a reprodução de vídeo HTML5.
+          </video>
+        ) : (
+          <video
+            className="h-full w-full bg-black object-contain"
+            controls
+            autoPlay
+            playsInline
             preload="metadata"
             poster={`/videos/covers/${trailer}.jpg`}
           >

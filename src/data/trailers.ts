@@ -1,0 +1,18 @@
+export const TRAILER_DRIVE_IDS: Record<string, string> = {
+  "trailer-fc1": "1F_iOrgCZQ603mPhlP4026moKt1bNFyPn",
+  "trailer-fc1c": "1kma0kyjbLRvUOFjBVuksElf22JetJMnS",
+  "trailer-fc1e": "1HCJbZZGEoBukw3viz2VMfAEwDuoI0mok",
+  "trailer-fc1i": "1yX4rJyDjc6sMcGXrWbmSE7BjzVhDHN7Q",
+  "trailer-fc1p": "1Pd4tQ7aLir0KH88keO5KRhi3O0McKq42",
+  "trailer-fc1v": "1VdjOFqER5jsWWVAsHKjTdb8p4dx_-Ec1",
+  "trailer-fc2": "1JqmyquOX-XK2grLZ8T7ndUVRWG3PJ1t9",
+  "trailer-fc3": "1ZDjSsioQTmOjcvwTKt7YKuiuYRTlXLAE",
+  "trailer-fc3c": "1KZ1LCTriXXZ5YKHbAeGuohPcdspkefIL",
+  "trailer-fc4": "1alcbpVUFtV6-Dj6bleDobI8Q3UEl6Ihe",
+  "trailer-fc5": "1yhJU15c8cXjZ_w4H9m-F6I9yS65Thcnd",
+  "trailer-fc6": "195T_X_8r7fv2K486apOxR9bdEuhRLq-V",
+  "trailer-fcbd": "1CGH_vTG2ro-XOvcy7tq-OBI-JbnHcVEY",
+  "trailer-fcnd": "1hMqxueqinIn5sUUZnh5toay1c3E4PDO0",
+  "trailer-fcprimal": "13A-pWXhFZqnB0zHXqajmGRJrJvW2niCp",
+  "trailer-fcvr": "1AO392FlPuQchEqH4jSImFb2VS00erDJF",
+};
