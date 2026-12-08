@@ -57,7 +57,13 @@ export default function Footer() {
               href="/biblioteca"
               className="text-fc-cream/80 transition-colors hover:text-fc-yellow"
             >
-              Biblioteca (Livros, HQs & Guias)
+              Biblioteca (Livros, HQs &amp; Guias)
+            </Link>
+            <Link
+              href="/artigos"
+              className="text-fc-cream/80 transition-colors hover:text-fc-yellow"
+            >
+              Artigos &amp; Curiosidades
             </Link>
           </div>
 

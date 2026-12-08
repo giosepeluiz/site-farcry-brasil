@@ -12,6 +12,7 @@ import {
   House,
   BookOpenText,
   ArrowUpRight,
+  Newspaper,
 } from "@phosphor-icons/react";
 import { FacebookIcon } from "@/components/BrandIcons";
 import { cn } from "@/lib/utils";
@@ -41,6 +42,12 @@ const navItems = [
     icon: BookOpenText,
     chaosClass: "rotate-[1.1deg] translate-y-[1px] hover:-rotate-[0.7deg]",
   },
+  {
+    label: "Artigos",
+    href: "/artigos",
+    icon: Newspaper,
+    chaosClass: "-rotate-[1.1deg] -translate-y-[1px] hover:rotate-[0.7deg]",
+  },
 ];
 
 export default function Navbar() {
@@ -64,14 +71,16 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop & Intermediate Nav — Estética Caótica Far Cry */}
-        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-2 lg:gap-2.5">
+        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-2 xl:gap-2.5">
           {navItems.map((item) => {
             const isActive =
               item.href === "/"
                 ? pathname === "/"
                 : item.href.startsWith("/musicas")
                   ? pathname.startsWith("/musicas")
-                  : item.href.startsWith("/biblioteca") && pathname.startsWith("/biblioteca");
+                  : item.href.startsWith("/biblioteca")
+                    ? pathname.startsWith("/biblioteca")
+                    : item.href.startsWith("/artigos") && pathname.startsWith("/artigos");
             const Icon = item.icon;
             return (
               <Link
@@ -80,7 +89,7 @@ export default function Navbar() {
                 title={item.label}
                 aria-label={item.label}
                 className={cn(
-                  "fc-cut-sm group relative flex items-center gap-2 whitespace-nowrap border px-2.5 py-2 lg:px-3.5 lg:py-1.5 font-display-fc text-lg uppercase tracking-wider transition-all duration-200",
+                  "fc-cut-sm group relative flex items-center gap-2 whitespace-nowrap border px-2.5 py-2 xl:px-3.5 xl:py-1.5 font-display-fc text-lg uppercase tracking-wider transition-all duration-200",
                   item.chaosClass,
                   isActive
                     ? "border-[#f9a62a] bg-[#f9a62a]/15 text-[#f9a62a] shadow-[3px_3px_0_0_rgba(237,0,0,0.65)]"
@@ -90,14 +99,14 @@ export default function Navbar() {
                 <Icon
                   weight={isActive ? "fill" : "bold"}
                   className={cn(
-                    "h-5 w-5 lg:h-4 lg:w-4 transition-colors",
+                    "h-5 w-5 xl:h-4 xl:w-4 transition-colors",
                     isActive
                       ? "text-[#f9a62a]"
-                      : "text-[#e8e3ce]/85 group-hover:text-[#f9a62a] lg:text-[#ed0000] lg:group-hover:text-[#f9a62a]",
+                      : "text-[#e8e3ce]/85 group-hover:text-[#f9a62a] xl:text-[#ed0000] xl:group-hover:text-[#f9a62a]",
                   )}
                   aria-hidden="true"
                 />
-                <span className="hidden lg:inline">{item.label}</span>
+                <span className="hidden xl:inline">{item.label}</span>
               </Link>
             );
           })}
@@ -115,11 +124,11 @@ export default function Navbar() {
             rel="noopener noreferrer"
             title="Comunidade Oficial no Facebook"
             aria-label="Comunidade Oficial no Facebook"
-            className="fc-cut-sm inline-flex rotate-[1.4deg] items-center gap-2 whitespace-nowrap bg-[#f9a62a] px-2.5 py-2 lg:px-4 lg:py-1.5 font-display-fc text-lg uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_0_#ed0000] transition-all duration-200 hover:-rotate-[0.8deg] hover:-translate-y-0.5 hover:bg-[#ed0000] hover:text-white hover:shadow-[3px_3px_0_0_#f9a62a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f9a62a]"
+            className="fc-cut-sm inline-flex rotate-[1.4deg] items-center gap-2 whitespace-nowrap bg-[#f9a62a] px-2.5 py-2 xl:px-4 xl:py-1.5 font-display-fc text-lg uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_0_#ed0000] transition-all duration-200 hover:-rotate-[0.8deg] hover:-translate-y-0.5 hover:bg-[#ed0000] hover:text-white hover:shadow-[3px_3px_0_0_#f9a62a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f9a62a]"
           >
-            <FacebookIcon className="h-5 w-5 lg:h-4 lg:w-4" />
-            <span className="hidden lg:inline">Comunidade</span>
-            <ArrowUpRight weight="bold" className="hidden h-4 w-4 lg:inline-block" aria-hidden="true" />
+            <FacebookIcon className="h-5 w-5 xl:h-4 xl:w-4" />
+            <span className="hidden xl:inline">Comunidade</span>
+            <ArrowUpRight weight="bold" className="hidden h-4 w-4 xl:inline-block" aria-hidden="true" />
           </a>
         </nav>
 
