@@ -148,21 +148,58 @@ export const books: BookItem[] = [
         label: "Capa Dura",
         title: "Edição Encadernada — Antón & Diego Castillo",
         cover: "/images/books/livro-04-rite-of-passage-hc.jpg",
+        year: "2021",
+        creators:
+          "Bryan Edward Hill (roteiro) • Geraldo Borges (arte, artista brasileiro) • Michael Atiyeh (cores) • Matt Taylor (capa)",
+        isbn: "978-1506726298",
+        synopsis:
+          "Volume encadernado em capa dura reunindo toda a minissérie de 3 edições. No aniversário de 13 anos de Diego, o ditador Antón Castillo conduz o filho por um rito de passagem sombrio: contar as histórias reais da ascensão e queda de Vaas Montenegro (Far Cry 3), Pagan Min (Far Cry 4) e Joseph Seed (Far Cry 5) como lições implacáveis sobre poder e controle.",
+        highlights: [
+          "Arte ilustrada pelo quadrinista brasileiro Geraldo Borges.",
+          "Edição capa dura completa reunindo as três histórias da minissérie e galeria de capas.",
+        ],
       },
       {
         label: "#1 Vaas",
         title: "Edição #1 — A Origem de Vaas Montenegro",
         cover: "/images/books/livro-04-rite-of-passage-01-vaas.jpg",
+        year: "Mai/2021",
+        creators:
+          "Bryan Edward Hill (roteiro) • Geraldo Borges (arte, artista brasileiro) • Michael Atiyeh (cores) • Matt Taylor (capa)",
+        synopsis:
+          "Lançada em 19 de maio de 2021: ao completar 13 anos, Diego recebe de seu pai, Antón Castillo, a primeira lição sobre como dominar o caos. Antón narra a trajetória psicológica de Vaas Montenegro (Far Cry 3), mostrando sua juventude antes da queda definitiva nas Ilhas Rook.",
+        highlights: [
+          "Estreia oficial da primeira HQ licenciada da franquia Far Cry pela Dark Horse Comics.",
+          "Revela a juventude de Vaas como guerreiro Rakyat antes de ser corrompido por Hoyt Volker.",
+        ],
       },
       {
         label: "#2 Pagan",
         title: "Edição #2 — A Ascensão de Pagan Min",
         cover: "/images/books/livro-04-rite-of-passage-02-pagan.jpg",
+        year: "Jun/2021",
+        creators:
+          "Bryan Edward Hill (roteiro) • Geraldo Borges (arte, artista brasileiro) • Michael Atiyeh (cores) • Matt Taylor (capa)",
+        synopsis:
+          "Lançada em 30 de junho de 2021: dando sequência aos ensinamentos de aniversário, Antón leva Diego para o passado de Pagan Min (Far Cry 4), desde sua vida brutal nas Tríades de Hong Kong até a conquista sangrenta do trono de Kyrat e o preço solitário do poder absoluto.",
+        highlights: [
+          "Explora a relação turbulenta de Pagan Min com seu pai Gang Min e sua irmã adotiva Yuma Lau em Hong Kong.",
+          "Conecta-se diretamente aos eventos de Far Cry 4 e à DLC Pagan: Control de Far Cry 6.",
+        ],
       },
       {
         label: "#3 Joseph",
         title: "Edição #3 — A Profecia de Joseph Seed",
         cover: "/images/books/livro-04-rite-of-passage-03-joseph.jpg",
+        year: "Ago/2021",
+        creators:
+          "Bryan Edward Hill (roteiro) • Geraldo Borges (arte, artista brasileiro) • Michael Atiyeh (cores) • Matt Taylor (capa)",
+        synopsis:
+          "Lançada em 25 de agosto de 2021: no capítulo final da minissérie, Antón usa a história de Joseph Seed (Far Cry 5) e o colapso do Projeto no Portão do Éden em Hope County para alertar Diego sobre o perigo do fanatismo e da devoção cega.",
+        highlights: [
+          "Encerra a trilogia de lições de Antón Castillo conectando Far Cry 3, 4, 5 e 6.",
+          "Aprofunda a visão de liderança, controle e destino que prepara o terreno para Far Cry 6.",
+        ],
       },
     ],
     synopsis:
@@ -191,26 +228,67 @@ export const books: BookItem[] = [
         label: "Encadernado",
         title: "Graphic Novel Completa — Esperanza's Tears",
         cover: "/images/books/livro-05-esperanzas-tears.jpg",
+        year: "Mar/2023",
+        creators: "Mathieu Mariolle (roteiro) • Afif Khaled & Salaheddine Basti (arte)",
+        isbn: "978-1684971107",
+        synopsis:
+          "Volume completo reunindo as 4 edições da minissérie, galeria de capas e materiais extras. Antes de se tornar o mestre espião e mentor guerrilheiro de Libertad em Yara, Juan Cortez aceita um contrato explosivo em Santa Costa que desencadeia uma guerra de traições em torno do mineral Tântalo.",
+        highlights: [
+          "Prequel oficial focada no passado mercenário de Juan Cortez antes de Far Cry 6.",
+          "Publicada originalmente em francês pela Glénat e reunida em inglês pela Ablaze com as 4 edições e extras.",
+        ],
       },
       {
         label: "Edição #1",
         title: "Esperanza's Tears #1",
         cover: "/images/books/livro-05-esperanzas-tears-01.jpg",
+        year: "Out/2022",
+        creators: "Mathieu Mariolle (roteiro) • Afif Khaled & Salaheddine Basti (arte)",
+        synopsis:
+          "Lançada em 12 de outubro de 2022: Juan Cortez desembarca em Santa Costa, uma pequena nação sul-americana mergulhada no caos após a descoberta do raro mineral Tântalo. Dividido entre a junta militar do General Di Stefano, o partido burguês e os revolucionários de Max Purillo, Juan é contratado para assassinar o general.",
+        highlights: [
+          "Estreia da minissérie em inglês pela Ablaze apresentando o conflito geopolítico de Santa Costa.",
+          "Mostra Juan Cortez tratando a guerra de guerrilha como vício e negócio de alto risco.",
+        ],
       },
       {
         label: "Edição #2",
         title: "Esperanza's Tears #2",
         cover: "/images/books/livro-05-esperanzas-tears-02.jpg",
+        year: "Nov/2022",
+        creators: "Mathieu Mariolle (roteiro) • Afif Khaled & Salaheddine Basti (arte)",
+        synopsis:
+          "Lançada em 16 de novembro de 2022: a curta estadia de Juan em Santa Costa rapidamente sai dos trilhos. Ao se aproximar das principais lideranças políticas do país, ele acaba na mira de facções rivais e precisa navegar alianças instáveis para não perder o alvo nem o pagamento.",
+        highlights: [
+          "Expande o tabuleiro político entre os três grupos que disputam o Tântalo em Santa Costa.",
+          "Destaca o improviso tático de Juan Cortez sob fogo cruzado.",
+        ],
       },
       {
         label: "Edição #3",
         title: "Esperanza's Tears #3",
         cover: "/images/books/livro-05-esperanzas-tears-03.jpg",
+        year: "Dez/2022",
+        creators: "Mathieu Mariolle (roteiro) • Afif Khaled & Salaheddine Basti (arte)",
+        synopsis:
+          "Lançada em 14 de dezembro de 2022: imerso na guerra civil de Santa Costa, Juan executa manobras arriscadas para concluir seu ataque contra o regime militar, enquanto jogos duplos, forças externas e a imprevisibilidade da guerrilha local ameaçam destruir todo o plano.",
+        highlights: [
+          "Eleva a tensão antes do clímax em meio a emboscadas e traições internas.",
+          "Mostra como o cinismo e a desconfiança moldam a filosofia \"Resolver\" que Juan levará para Yara.",
+        ],
       },
       {
         label: "Edição #4",
         title: "Esperanza's Tears #4",
         cover: "/images/books/livro-05-esperanzas-tears-04.jpg",
+        year: "Jan/2023",
+        creators: "Mathieu Mariolle (roteiro) • Afif Khaled & Salaheddine Basti (arte)",
+        synopsis:
+          "Lançada em 11 de janeiro de 2023: no desfecho da minissérie, justamente quando Juan acredita ter concluído o trabalho e garantido sua recompensa, o tapete é puxado sob seus pés. Sem ninguém em quem confiar, sair vivo de Santa Costa se prova muito mais difícil do que o previsto.",
+        highlights: [
+          "Capítulo final da minissérie em 4 edições com reviravolta decisiva em Santa Costa.",
+          "Fecha a ponte narrativa que leva Juan Cortez até a ilha de Yara em Far Cry 6.",
+        ],
       },
     ],
     synopsis:
